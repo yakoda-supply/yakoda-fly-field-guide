@@ -28,15 +28,52 @@ h1:focus { outline: none; }
 .fly-card:focus-visible { outline-offset: -5px; }
 @media (hover: hover) { .fly-card:hover .fly-name { text-decoration: underline; text-underline-offset: .3em; } .filters button:hover { color: var(--color-text); } }
 .eyebrow { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
-.detail-view { max-width: var(--content-width); padding: 0 clamp(1.25rem, 3vw, 3rem) 3rem; }
-.detail-view .masthead { padding-inline: 0; }
-.back { margin: 1rem 0 2rem; }
-.detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-.detail-photo { width: 100%; height: auto; }
-.detail h1 { margin-top: .5rem; }
-.detail li { margin-bottom: .75rem; }
-dl { display: grid; gap: 1rem; }
-dt { font-weight: 600; } dd { margin: .25rem 0 0; color: var(--color-muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-@media (max-width: 900px) { .detail { grid-template-columns: 1fr; gap: 1.5rem; } }
 @media (max-width: 600px) { .collection { grid-template-columns: 1fr; } .masthead { padding-block: 1rem; } .invitation { display: none; } .brand span { margin-left: .75rem; } .card-copy { padding-bottom: 1.25rem; } }
+
+/* A photographic stage beside a browsable guide; one natural page scroll. */
+.detail-view .masthead { border-bottom: 1px solid var(--color-divider); }
+.detail-navigation { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem clamp(1.25rem, 3vw, 3rem); }
+.detail-navigation button { border: 0; padding-inline: 0; font-size: .9rem; }
+.fly-exhibit { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
+.photo-stage { margin: 0; position: sticky; top: 0; background: #000; }
+.photo-stage img { display: block; width: 100%; height: min(74vh, 900px); min-height: 360px; object-fit: contain; }
+.photo-stage figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1.25rem, 3vw, 3rem); color: var(--color-muted); font-size: .85rem; }
+.photo-stage figcaption span { font-size: .75rem; }
+.field-guide { padding: clamp(1.25rem, 3vw, 3rem); padding-top: 1.5rem; min-width: 0; }
+.field-guide > .eyebrow { margin: 0; }
+.field-guide h1 { font-size: clamp(2rem, 3.5vw, 3.5rem); margin: .75rem 0 1.75rem; font-weight: 450; }
+.guide-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: 2rem; }
+.guide-controls button { min-height: 56px; padding: .75rem; text-align: left; font-size: .95rem; color: var(--color-muted); }
+.guide-controls button[aria-pressed="true"] { background: #232827; color: var(--color-text); border-color: #74817b; }
+.guide-content { scroll-margin-top: 1.5rem; }
+.guide-content h2 { font-size: .85rem; font-weight: 500; letter-spacing: .055em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 1.25rem; }
+.guide-content p { font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.8; margin: 0 0 1.25rem; }
+.fishing-tips, .pairing-list { list-style: none; padding: 0; margin: 0; }
+.fishing-tips li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; border-bottom: 1px solid var(--color-divider); padding: 1rem 0; }
+.fishing-tips li:first-child { padding-top: 0; }
+.tip-number { color: var(--color-muted); font-size: .8rem; padding-top: .4rem; }
+.fishing-tips p { margin: 0; }
+.field-facts { margin: 0; }
+.field-facts > div { padding: 1rem 0; border-bottom: 1px solid var(--color-divider); }
+.field-facts > div:first-child { padding-top: 0; }
+.field-facts dt { font-size: .85rem; color: var(--color-muted); margin-bottom: .65rem; }
+.field-facts dd { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.field-facts dd span { padding: .25rem .65rem; background: #181c1b; font-size: 1rem; }
+.pairing-list li { margin-bottom: .75rem; }
+.pairing-card { display: grid; grid-template-columns: 100px 1fr auto; gap: 1rem; align-items: center; width: 100%; padding: .5rem; text-align: left; }
+.pairing-card img { width: 100%; height: auto; }
+.pairing-card small, .pairing-unavailable small { display: block; color: var(--color-muted); font-size: .75rem; margin-top: .4rem; }
+.pairing-unavailable { padding: 1rem; border-bottom: 1px solid var(--color-divider); }
+@media (max-width: 900px) {
+  .fly-exhibit { grid-template-columns: 1fr; }
+  .photo-stage { position: static; }
+  .photo-stage img { height: auto; min-height: 0; max-height: 60vh; }
+  .field-guide { padding-top: 2rem; }
+  .guide-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .guide-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-stage figcaption { display: none; }
+  .detail-navigation .eyebrow { font-size: .7rem; }
+}

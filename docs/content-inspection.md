@@ -35,3 +35,7 @@ The importer is intentionally restricted to these six handles. Network responses
 ## Interface decisions
 
 Open directly to the collection for this design phase. Use a dark, edge-to-edge two-column grid (one column on narrow screens), uncropped source photos, small overlaid names, quiet underline-style type filters and a simple detail view. Detailed attributes stay in the Field Guide rather than the collection cards. System typography remains provisional. Related flies within the sample can be opened; other pairings appear as text. Back navigation preserves the active filter and restores focus to the originating card. This is a functional starting point, not an approved visual system. Attract mode and inactivity handling remain deferred.
+
+## Individual fly view
+
+The detail screen now uses a large uncropped photograph beside a four-section Field Guide: The pattern, Fish it, Field notes and Pair it with. Section buttons are at least 56 CSS pixels tall; fishing tips are numbered, attributes and options are grouped, and locally available pairings have photo buttons. Unimported pairings remain text. On wide screens the photo stays visible while the guide scrolls; narrow screens stack photo above content with a single page scroll. Opening another fly resets to The pattern and the top of the page. Returning to the collection restores the original card focus and active filter. No motion, new content downloads or dependencies were added.
