@@ -26,7 +26,7 @@ The production preview is http://127.0.0.1:4173. `sync:content` downloads the si
 ## Project layout
 
 - `src/App.jsx`: photo collection, type filters and Field Guide details with back navigation.
-- `src/styles/tokens.css`: temporary neutral CSS tokens.
+- `src/styles/tokens.css`: CSS tokens for the evolving dark photographic exhibit.
 - `src/styles/app.css`: minimal responsive styling and touch targets.
 - `public/content/catalog.json`: generated six-product catalog with Field Guide text, attributes, sizes/colors, pairings and source provenance.
 - `public/media/images/`, `videos/`, `fonts/`: local assets; images contains six source photographs. Videos and fonts are reserved for future use.

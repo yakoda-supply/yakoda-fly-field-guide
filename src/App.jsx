@@ -35,8 +35,8 @@ export default function App() {
   function open(fly) { lastCard.current = fly.id; setSelected(fly); }
 
   return (
-    <main>
-      <header className="masthead"><p className="brand">Yakoda / Fly Field Guide</p><p className="muted">Explore the collection</p></header>
+    <main className={selected ? 'detail-view' : 'collection-view'}>
+      <header className="masthead"><p className="brand">Yakoda <span>Fly Field Guide</span></p><p className="invitation">Touch a fly. Get to know it.</p></header>
       {selected ? (
         <>
           <button className="back" onClick={() => setSelected(null)}>← All flies</button>
@@ -58,7 +58,7 @@ export default function App() {
         </>
       ) : (
         <>
-          <h1>The fly collection</h1>
+          <h1 className="sr-only">The fly collection</h1>
           <div className="collection-tools">
             <div className="filters" role="group" aria-label="Filter by fly type">
               {['All flies', ...new Set(flies.map(fly => fly.type))].map(label => <button key={label} aria-pressed={type === label} onClick={() => setType(label)}>{label}</button>)}
@@ -69,7 +69,7 @@ export default function App() {
             {visible.map(fly => <li key={fly.id}>
               <button id={fly.id} className="fly-card" onClick={() => open(fly)} aria-label={`Explore ${fly.name}`}>
                 <img src={asset(fly.image.path)} alt="" width={fly.image.width} height={fly.image.height} />
-                <span className="card-copy"><span className="eyebrow">{fly.type}</span><span className="fly-name">{fly.name}</span><span className="muted">{fly.attributes['Insect Imitation'].join(' · ')}</span></span>
+                <span className="card-copy"><span className="fly-name">{fly.name}</span><span className="card-arrow" aria-hidden="true">↗</span></span>
               </button>
             </li>)}
           </ul>

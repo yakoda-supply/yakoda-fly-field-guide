@@ -14,7 +14,7 @@ Build a touchscreen-friendly, educational fly catalog for Yakoda retail, in-pers
 
 ## Workflow and design
 - Iterate directly in the running browser app with user feedback. Figma is optional reference, not a prerequisite.
-- Initial styling is deliberately neutral and temporary; do not infer an approved visual design from this scaffold.
+- Current collection direction emphasizes large photography, dark edge-to-edge presentation and quiet controls. Treat this as an evolving exhibit design, not a finalized visual system.
 - Use semantic HTML, keyboard operation, visible focus, readable text and touch targets of at least 48 CSS pixels. Respect reduced motion when adding animation.
 - Stay hardware-agnostic and responsive. Confirm hardware, orientation and physical touch sizing before kiosk deployment.
 - Preserve existing user files and edits; make focused changes. Use Git for reviewable local work, never overwrite unrelated files.

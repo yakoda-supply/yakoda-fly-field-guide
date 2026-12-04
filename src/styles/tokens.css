@@ -1,13 +1,15 @@
-/* Temporary neutral defaults. Refine directly in the browser with real photography. */
+/* Photographic exhibit direction; continue refining with real photography. */
 :root {
-  --color-background: #ffffff;
-  --color-text: #202020;
-  --color-muted: #555555;
-  --color-focus: #1459be;
+  --color-background: #080909;
+  --color-text: #f1f0eb;
+  --color-muted: #a7aaa7;
+  --color-focus: #b7d7dc;
   --font-body: system-ui, sans-serif;
   --space-small: 0.75rem;
   --space-medium: 1.5rem;
   --space-large: 3rem;
   --touch-target: 48px;
-  --content-width: 64rem;
+  --content-width: 100rem;
+  --color-divider: #292b2b;
+  --collection-gap: 2px;
 }
