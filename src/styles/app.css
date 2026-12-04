@@ -43,8 +43,8 @@ h1:focus { outline: none; }
 .field-guide { padding: clamp(1.25rem, 3vw, 3rem); padding-top: 1.5rem; min-width: 0; }
 .field-guide > .eyebrow { margin: 0; }
 .field-guide h1 { font-size: clamp(2rem, 3.5vw, 3.5rem); margin: .75rem 0 1.75rem; font-weight: 450; }
-.guide-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: 2rem; }
-.guide-controls button { min-height: 56px; padding: .75rem; text-align: left; font-size: .95rem; color: var(--color-muted); }
+.guide-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.guide-controls button { min-height: var(--touch-target); padding: .625rem 1.125rem; border-radius: 999px; text-align: center; font-size: .875rem; line-height: 1.4; color: var(--color-muted); }
 .guide-controls button[aria-pressed="true"] { background: #232827; color: var(--color-text); border-color: #74817b; }
 .guide-content { scroll-margin-top: 1.5rem; }
 .guide-content h2 { font-size: .85rem; font-weight: 500; letter-spacing: .055em; text-transform: uppercase; color: var(--color-muted); margin: 0 0 1.25rem; }
@@ -70,10 +70,8 @@ h1:focus { outline: none; }
   .photo-stage { position: static; }
   .photo-stage .variant-photo { height: auto; min-height: 0; max-height: 60vh; }
   .field-guide { padding-top: 2rem; }
-  .guide-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .guide-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-stage figcaption { display: none; }
   .detail-navigation .eyebrow { font-size: .7rem; }
 }

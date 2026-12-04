@@ -38,7 +38,7 @@ Open directly to the collection for this design phase. Use a dark, edge-to-edge 
 
 ## Individual fly view
 
-The detail screen now uses a large uncropped photograph beside a four-section Field Guide: The pattern, Fish it, Field notes and Pair it with. Section buttons are at least 56 CSS pixels tall; fishing tips are numbered, attributes and options are grouped, and locally available pairings have photo buttons. Unimported pairings remain text. On wide screens the photo stays visible while the guide scrolls; narrow screens stack photo above content with a single page scroll. Opening another fly resets to The pattern and the top of the page. Returning to the collection restores the original card focus and active filter. No motion, new content downloads or dependencies were added.
+The detail screen now uses a large uncropped photograph beside a four-section Field Guide: The pattern, Fish it, Field notes and Pair it with. Section buttons are compact, content-width pills with at least 48 CSS pixels of height and 8px gaps; fishing tips are numbered, attributes and options are grouped, and locally available pairings have photo buttons. Unimported pairings remain text. On wide screens the photo stays visible while the guide scrolls; narrow screens stack photo above content with a single page scroll. Opening another fly resets to The pattern and the top of the page. Returning to the collection restores the original card focus and active filter. No motion, new content downloads or dependencies were added.
 
 ## Interactive colors
 
