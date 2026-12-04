@@ -1,0 +1,13 @@
+/* Temporary neutral defaults. Refine directly in the browser with real photography. */
+:root {
+  --color-background: #ffffff;
+  --color-text: #202020;
+  --color-muted: #555555;
+  --color-focus: #1459be;
+  --font-body: system-ui, sans-serif;
+  --space-small: 0.75rem;
+  --space-medium: 1.5rem;
+  --space-large: 3rem;
+  --touch-target: 48px;
+  --content-width: 64rem;
+}
