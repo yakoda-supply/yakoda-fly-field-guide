@@ -1,0 +1,37 @@
+# Public content inspection — December 4, 2026
+
+## What the Chimera page exposes
+
+Source: https://yakodasupply.com/products/yakoda-chimera-3-pack
+Collection: https://yakodasupply.com/collections/flies
+
+The rendered HTML includes Field Guide name, description paragraphs, fishing tips, water types, insect imitations, life stage and target species. Current theme classes start with `ai-fly-guide__`; suffixes are generated, so the importer uses class-prefix selectors. This confirms public availability, not underlying metafield names or storage implementation.
+
+Chimera's guide has Rivers, Creeks, Stillwater and High Alpine Lakes; Hopper, Beetle, Ant and Caddis; Adult; and Cutthroat, Brook, Brown and Rainbow Trout. Colors are Cinnamon, Purple and Black; sizes are 10, 12, 14 and 16. The separate Pair it with section names Funky P, Hot Wire CDC Pheasant Tail and Purple Reign. Pairing cards expose product IDs rather than links; keep those IDs and names and resolve only imported products locally.
+
+The `back-in-stock-helper` script embeds product JSON with title, handle, tags, variants, option names, media dimensions and featured photograph. Parse it with JSON.parse, never execute it. This is a theme/app-specific extraction hook, not a stable Shopify API contract. Changes to that helper or guide markup require importer review. No credentials or Admin API were used.
+
+## Six-pattern sample
+
+| Pattern | Source handle | Website tag classification |
+| --- | --- | --- |
+| Chimera | yakoda-chimera-3-pack | dry fly |
+| Creeky Crawler | yakoda-creeky-crawler-3-pack | nymph |
+| Funky P | yakoda-funky-p-3-pack | nymph |
+| Purple Reign | yakoda-purple-reign-3-pack | nymph |
+| Micro Bugger | yakoda-micro-bugger-3-pack | nymph |
+| Quick Caddis | yakoda-quick-caddis-3-pack | nymph |
+
+Each source is `https://yakodasupply.com/products/{handle}`. Micro Bugger is tagged nymph despite its Bugger name; do not silently recategorize. Filters follow these tags, not inferred fishing use. This sample therefore has Dry flies and Nymphs, no Streamers yet.
+
+## Local content and photography
+
+Each record preserves source title/tags, Field Guide paragraphs and tips as plain text, four labeled attribute lists, source option values, pairing IDs/names and provenance. No source HTML is injected into the UI. Options include all listed variants, regardless of current stock. The display omits price, inventory and commerce controls.
+
+One featured source photograph per product is downloaded at its source dimensions with no generated replacements or cropping. All six are 4:3 photographs. Original source URLs, retrieval timestamp and SHA-256 checksums of HTML and image bytes are stored in catalog records. Local photo filenames include a content hash. Source photos are about 617 KB combined. The Chimera Field Guide also has a GIF; animated guide media and additional color/angle photos are deferred.
+
+The importer is intentionally restricted to these six handles. Network responses have timeouts and source-host checks; catalog replacement happens only after every product and photograph succeeds. Old unused images are retained for explicit review. Do not hand-edit generated catalog data; add a separate override layer if needed. Publication rollback and broader import validation can be extended when the catalog grows.
+
+## Interface decisions
+
+Open directly to the collection for this design phase. Use a responsive three-column grid, source photos shown uncropped, temporary system typography, type filters and a simple detail view. Related flies within the sample can be opened; other pairings appear as text. Back navigation preserves the active filter and restores focus to the originating card. This is a functional starting point, not an approved visual system. Attract mode and inactivity handling remain deferred.

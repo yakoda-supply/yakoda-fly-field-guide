@@ -1,4 +1,548 @@
 {
   "schemaVersion": 1,
-  "flies": []
+  "fetchedAt": "2026-12-04T22:43:37.651Z",
+  "flies": [
+    {
+      "id": "yakoda-chimera-3-pack",
+      "productId": "6766916108375",
+      "name": "The Chimera",
+      "productTitle": "Yakoda Chimera (3-Pack)",
+      "type": "Dry flies",
+      "sourceTags": [
+        "3-Pack",
+        "BFCM25",
+        "dry fly",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "originals",
+        "Summer Essentials"
+      ],
+      "description": [
+        "Part hopper, ant, beetle, gnat, and caddis, the Chimera is a do-it-all dry fly that was originally developed to target high country trout—specifically cutthroat and brookies in alpine lakes—but has since proven effective just about everywhere it’s been fished.",
+        "We cooked this fly up in our lab by combining portions of our favorite terrestrial patterns, the Griffith’s Gnat, and even elements of an Elk Hair Caddis. Because it represents a large swath of a trout’s diet on the surface, fish a Chimera as a searching pattern throughout most of the year, especially during warmer months."
+      ],
+      "fishingTips": [
+        "As the hopper in a hopper-dropper setup or as the point fly in a double dry setup, where it acts almost like an indicator for a smaller trailing dry fly.",
+        "Effective on the drift but deadly off the bank as a terrestrial insect that just fell in the water.",
+        "Before applying floatant, try stripping just below the surface film, mimicking a swimming beetle."
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks",
+          "Stillwater",
+          "High Alpine Lakes"
+        ],
+        "Insect Imitation": [
+          "Hopper",
+          "Beetle",
+          "Ant",
+          "Caddis"
+        ],
+        "Insect Life Stage": [
+          "Adult"
+        ],
+        "Target Species": [
+          "Cutthroat Trout",
+          "Brook Trout",
+          "Brown Trout",
+          "Rainbow Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Cinnamon",
+          "Purple",
+          "Black"
+        ],
+        "Size": [
+          "10 (3-pack)",
+          "12 (3-pack)",
+          "14 (3-pack)",
+          "16 (3-pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "6908269494359",
+          "name": "Yakoda Funky P (3-Pack)"
+        },
+        {
+          "productId": "2018055848023",
+          "name": "Yakoda Hot Wire CDC Pheasant Tail (3-Pack)"
+        },
+        {
+          "productId": "4453145706583",
+          "name": "Yakoda Purple Reign (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-chimera-3-pack-792acc971b24.jpg",
+        "alt": "The Chimera — product photograph",
+        "width": 1400,
+        "height": 1050,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/products/yakoda-chimera-cinnamon-hero-2.jpg?v=1712263089",
+        "sha256": "792acc971b24eb4bc07d5966d60965c45357e7aacda73f30d1e0ca19b9c552db"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-chimera-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "14ebcf9c5af3936b31be92f8704702ce811b7f78b437848c1f0769de4df81b35"
+      }
+    },
+    {
+      "id": "yakoda-creeky-crawler-3-pack",
+      "productId": "7650518728791",
+      "name": "The Creeky Crawler",
+      "productTitle": "Yakoda Creeky Crawler (3-Pack)",
+      "type": "Nymphs",
+      "sourceTags": [
+        "3-pack",
+        "BFCM25",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "nymph",
+        "originals"
+      ],
+      "description": [
+        "The Creeky Crawler is a true attractor pattern, designed to get the attention of fish without attempting to present an imitation of any particular insect. Its unique silhouette, tied on a barbless scud hook with the addition of rubber legs, will turn heads of curious fish but also passes as a small stonefly or mayfly when they are looking for something more specific. The tungsten bead and slender profile help this fly get down and that’s where it likes to be, tumbling around near the bottom."
+      ],
+      "fishingTips": [
+        "As a dropper in a dry-dropper setup",
+        "As the bottom fly on a tandem nymph rig"
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks"
+        ],
+        "Insect Imitation": [
+          "Stonefly",
+          "Mayfly"
+        ],
+        "Insect Life Stage": [
+          "Nymph"
+        ],
+        "Target Species": [
+          "Rainbow Trout",
+          "Brown Trout",
+          "Cutthroat Trout",
+          "Brook Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Green",
+          "Blue",
+          "Pink"
+        ],
+        "Size": [
+          "16 (3-Pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "6766916108375",
+          "name": "Yakoda Chimera (3-Pack)"
+        },
+        {
+          "productId": "7614911840343",
+          "name": "PMX (3-Pack)"
+        },
+        {
+          "productId": "7614914625623",
+          "name": "Chernobyl (3-Pack)"
+        },
+        {
+          "productId": "6744226627671",
+          "name": "Yakoda Lip Sticker (3-Pack)"
+        },
+        {
+          "productId": "6908269494359",
+          "name": "Yakoda Funky P (3-Pack)"
+        },
+        {
+          "productId": "6756903911511",
+          "name": "Yakoda Ol' Dirty Worm (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-creeky-crawler-3-pack-696428ce343a.jpg",
+        "alt": "The Creeky Crawler — product photograph",
+        "width": 2000,
+        "height": 1500,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-creeky-crawler-green-1.jpg?v=1782738439",
+        "sha256": "696428ce343a0b03fd4db841798a819d2f9505357a0f65fff93555267b6f23a5"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-creeky-crawler-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "63303c49442165a517c3b592906760bfa0b8fe4540cf71be63d2178b805e2a24"
+      }
+    },
+    {
+      "id": "yakoda-funky-p-3-pack",
+      "productId": "6908269494359",
+      "name": "The Funky P",
+      "productTitle": "Yakoda Funky P (3-Pack)",
+      "type": "Nymphs",
+      "sourceTags": [
+        "3-pack",
+        "BFCM25",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "nymph",
+        "originals"
+      ],
+      "description": [
+        "The Funky P is a super-buggy attractor pattern that combines the best features of a Walt’s Worm and a Prince Nymph. Combined with some of our favorite ingredients, the result is an irresistible, deep-diving fish finder. Deriving its name from George Clinton’s P-Funk, this bug looks like it just arrived on the mothership.",
+        "With a combination of natural squirrel dubbing on the body, an untamed CDC feather collar, and enough flash to stand out in fast-moving or murky water, it’s the definition of an attractor. A tungsten bead helps this fly get down fast and the jig hook minimizes snags and results in a cleaner hook up. Like many of our flies, the Funky P can do double – and even triple-duty, fooling fish as a caddis, stonefly, or mayfly emerger."
+      ],
+      "fishingTips": [
+        "As the top fly on a nymph rig with a smaller weighted or unweighted nymph below.",
+        "Switch it up and fish it on the bottom of a nymph rig with a smaller unweighted fly above it.",
+        "Below a dropper deeper than you were probably taught. Try adding 18-24” of tippet."
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks"
+        ],
+        "Insect Imitation": [
+          "Caddis",
+          "Stonefly",
+          "Mayfly"
+        ],
+        "Insect Life Stage": [
+          "Emerger"
+        ],
+        "Target Species": [
+          "Brown Trout",
+          "Rainbow Trout",
+          "Cutthroat Trout",
+          "Brook Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Natural"
+        ],
+        "Size": [
+          "12 (3-Pack)",
+          "14 (3-Pack)",
+          "16 (3-Pack)",
+          "18 (3-Pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "6756903911511",
+          "name": "Yakoda Ol' Dirty Worm (3-Pack)"
+        },
+        {
+          "productId": "2018055848023",
+          "name": "Yakoda Hot Wire CDC Pheasant Tail (3-Pack)"
+        },
+        {
+          "productId": "6744226627671",
+          "name": "Yakoda Lip Sticker (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-funky-p-3-pack-9de0df500eba.jpg",
+        "alt": "The Funky P — product photograph",
+        "width": 2000,
+        "height": 1500,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-funky-p-black-bg-2.jpg?v=1737331988",
+        "sha256": "9de0df500ebaf7628278675fe38f89b49a3d31be86721eb8d7508e265f449fe8"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-funky-p-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "cfbfee8daa8ad1a246d9a3b5347a4bb5115dd1315287f9634427d7265d0bf4f5"
+      }
+    },
+    {
+      "id": "yakoda-purple-reign-3-pack",
+      "productId": "4453145706583",
+      "name": "The Purple Reign",
+      "productTitle": "Yakoda Purple Reign (3-Pack)",
+      "type": "Nymphs",
+      "sourceTags": [
+        "3-pack",
+        "BFCM25",
+        "Dirty Dozen: Essentials 1",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "nymph",
+        "originals"
+      ],
+      "description": [
+        "The Purple Reign is an all-purpose nymph that is an excellent choice for scouting new water, where you may not be familiar with the bug life. Inspired by the flashiness and effectiveness of the Rainbow Warrior but with a slimmer profile—and tied on a barbless, jigged hook with a tungsten bead—this fly is a staple pattern that can be fished year-round for even the most selective trout.",
+        "In smaller sizes, the Purple Reign can effectively mimic midge larvae. From size 20 to size 14, it is an excellent choice for imitating a mayfly larva matching the size of bugs you encounter when flipping rocks or observing adults that are hatching nearby."
+      ],
+      "fishingTips": [
+        "As the top nymph with a smaller weighted or unweighted natural imitation below, or as the bottom nymph below a larger weighted nymph like a stonefly.",
+        "As the bottom fly in a dry-dropper or dry-dropper-dropper setup."
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks"
+        ],
+        "Insect Imitation": [
+          "Midge",
+          "Mayfly"
+        ],
+        "Insect Life Stage": [
+          "Larva"
+        ],
+        "Target Species": [
+          "Rainbow Trout",
+          "Brown Trout",
+          "Cutthroat Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Purple"
+        ],
+        "Size": [
+          "14 (3-Pack)",
+          "16 (3-Pack)",
+          "18 (3-Pack)",
+          "20 (3-Pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "4666362200151",
+          "name": "Yakoda Crackleback Midge (3-Pack)"
+        },
+        {
+          "productId": "6744226627671",
+          "name": "Yakoda Lip Sticker (3-Pack)"
+        },
+        {
+          "productId": "6908269494359",
+          "name": "Yakoda Funky P (3-Pack)"
+        },
+        {
+          "productId": "4655678718039",
+          "name": "Yakoda Green Machine (3-Pack)"
+        },
+        {
+          "productId": "6896003514455",
+          "name": "Yakoda Soft Hackle Purple Reign (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-purple-reign-3-pack-0595514b0bc8.jpg",
+        "alt": "The Purple Reign — product photograph",
+        "width": 2000,
+        "height": 1500,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-purple-reign-black-bg.jpg?v=1712264145",
+        "sha256": "0595514b0bc8deb5af3c58b146366651be35a29a58efe3e262e206a39471e6e0"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-purple-reign-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "37f36153d3024294b39180cce6b27bda042a69f0ef8e1242205fef82fe71025c"
+      }
+    },
+    {
+      "id": "yakoda-micro-bugger-3-pack",
+      "productId": "6878532239447",
+      "name": "The Micro Bugger",
+      "productTitle": "Yakoda Micro Bugger (3-Pack)",
+      "type": "Nymphs",
+      "sourceTags": [
+        "3-pack",
+        "BFCM25",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "nymph",
+        "originals"
+      ],
+      "description": [
+        "The Woolly Bugger has remained a popular fly for a reason, due to its ability to imitate leeches, crayfish, damselflies, and small baitfish. This bite-sized version has the added bonus—if you choose—of a brightly colored bead that gives it the qualities of another highly effective pattern, the egg-sucking leech.",
+        "Originally, this fly was developed to target high country cutthroat and brook trout in alpine lakes. For whatever reason, black and orange drive the brookies crazy and the cutthroat can’t help but consistently eat the purple and chartreuse variant. That’s not to say the opposite isn’t true some days and that every variant of this fly has been successful at the headwaters of our favorite creeks and rivers. Despite its original intent, don’t sleep on this fly as a stand-in for a leech regardless of the type of water you’re fishing. It’ll work."
+      ],
+      "fishingTips": [
+        "Stripped in stillwater or dead drifted under an indicator.",
+        "Under a large dry fly or anywhere on your nymph rig."
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks",
+          "Stillwater",
+          "High Alpine Lakes"
+        ],
+        "Insect Imitation": [
+          "Leech"
+        ],
+        "Insect Life Stage": [
+          "Non-insect"
+        ],
+        "Target Species": [
+          "Cutthroat Trout",
+          "Brook Trout",
+          "Rainbow Trout",
+          "Brown Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Purple with Chartreuse Bead",
+          "Purple with Orange Bead",
+          "Purple with Nickel Bead",
+          "Black with Chartreuse Bead",
+          "Black with Orange Bead",
+          "Black with Nickel Bead",
+          "Olive with Chartreuse Bead",
+          "Olive with Orange Bead",
+          "Olive with Copper Bead"
+        ],
+        "Size": [
+          "16 (3-Pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "6587044986967",
+          "name": "Yakoda Crystal Chironomid Larva (3-Pack)"
+        },
+        {
+          "productId": "6587045445719",
+          "name": "Yakoda Crystal Chironomid Pupa (3-Pack)"
+        },
+        {
+          "productId": "6756903911511",
+          "name": "Yakoda Ol' Dirty Worm (3-Pack)"
+        },
+        {
+          "productId": "4666362200151",
+          "name": "Yakoda Crackleback Midge (3-Pack)"
+        },
+        {
+          "productId": "4655678718039",
+          "name": "Yakoda Green Machine (3-Pack)"
+        },
+        {
+          "productId": "2018055848023",
+          "name": "Yakoda Hot Wire CDC Pheasant Tail (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-micro-bugger-3-pack-fa3f0624ab54.jpg",
+        "alt": "The Micro Bugger — product photograph",
+        "width": 2000,
+        "height": 1500,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-purple-chartreuse-black-bg.jpg?v=1712338408",
+        "sha256": "fa3f0624ab54efebfb26cbb7f9e4c501f4ab845fbca9c0e87c89dcf11c5278ee"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-micro-bugger-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "11ecb0380b36454a6b10f30dfe7ad695b045f8b43888a65eef059acedb66585d"
+      }
+    },
+    {
+      "id": "yakoda-quick-caddis-3-pack",
+      "productId": "6558438883415",
+      "name": "The Quick Caddis",
+      "productTitle": "Yakoda Quick Caddis (3-Pack)",
+      "type": "Nymphs",
+      "sourceTags": [
+        "3-pack",
+        "BFCM25",
+        "fish-wizard",
+        "Fly",
+        "md15",
+        "nymph",
+        "originals"
+      ],
+      "description": [
+        "Turn over any rock or stick in a freestone river and you’re almost certain to find numerous caddis larvae clinging to it. Caddisflies are one of the most prolific bugs in any water system and are easily identifiable by their six front legs, dark head and mandible, and grubby body. As water flows pick up, those six legs try to hold on but they often lose the battle to surging water and become an easy meal. Our Quick Caddis is a dead ringer for a caddis larva. It’s tied on a larger scud hook to mimic the shape of a floating caddis, since they typically bend into a “C” shape when there’s nothing for them to hold onto. Paired with a heavy tungsten bead, dark dubbing near the thorax, and standard olive dubbing for the body, this fly has fooled many fish. For best results make sure to get this fly to the bottom of a river where caddis flies are naturally present."
+      ],
+      "fishingTips": [
+        "As the bottom fly when nymphing—the tungsten bead helps get your whole rig down faster.",
+        "As the bottom fly in a dry-dropper setup."
+      ],
+      "attributes": {
+        "Type of Water": [
+          "Rivers",
+          "Creeks",
+          "Stillwater",
+          "High Alpine Lakes"
+        ],
+        "Insect Imitation": [
+          "Caddis"
+        ],
+        "Insect Life Stage": [
+          "Larva"
+        ],
+        "Target Species": [
+          "Brown Trout",
+          "Rainbow Trout",
+          "Cutthroat Trout"
+        ]
+      },
+      "options": {
+        "Color": [
+          "Olive"
+        ],
+        "Size": [
+          "12 (3-Pack)",
+          "14 (3-Pack)",
+          "16 (3-Pack)"
+        ]
+      },
+      "pairings": [
+        {
+          "productId": "6538674831447",
+          "name": "Yakoda CDC Stonefly (3-Pack)"
+        },
+        {
+          "productId": "2018055848023",
+          "name": "Yakoda Hot Wire CDC Pheasant Tail (3-Pack)"
+        },
+        {
+          "productId": "6756903911511",
+          "name": "Yakoda Ol' Dirty Worm (3-Pack)"
+        },
+        {
+          "productId": "6879518425175",
+          "name": "Yakoda QB Butano (3-Pack)"
+        },
+        {
+          "productId": "4560328392791",
+          "name": "Yakoda Mountain Dew (3-Pack)"
+        },
+        {
+          "productId": "6538670211159",
+          "name": "Yakoda H2 Flashback (3-Pack)"
+        }
+      ],
+      "image": {
+        "path": "media/images/yakoda-quick-caddis-3-pack-05739b34c88e.jpg",
+        "alt": "The Quick Caddis — product photograph",
+        "width": 2000,
+        "height": 1500,
+        "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-quick-caddis-black-bg.jpg?v=1712337085",
+        "sha256": "05739b34c88e5ec0db4a2979d0db55541d38c35249033e41fff1f899a46fd65e"
+      },
+      "source": {
+        "url": "https://yakodasupply.com/products/yakoda-quick-caddis-3-pack",
+        "fetchedAt": "2026-12-04T22:43:37.651Z",
+        "htmlSha256": "94b9b96aa957a756a9ff81548c39e47323f029f91fbdd7ac81a4286893bccce2"
+      }
+    }
+  ]
 }
