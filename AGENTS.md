@@ -28,7 +28,7 @@ Build a touchscreen-friendly, educational fly catalog for Yakoda retail, in-pers
 - Kiosk deployment eventually needs automatic startup, power-loss recovery and long unattended/offline testing.
 
 ## Current scope and verification
-The initial scaffold now includes a six-fly sample, one authentic local photograph per fly, type filters, and a basic Field Guide detail screen. Styling remains provisional. No full catalog import, credentials, service worker or kiosk automation.
+The initial scaffold now includes a six-fly sample, authentic local hero and color-variant photographs per fly, type filters, and a basic Field Guide detail screen. Styling remains provisional. No full catalog import, credentials, service worker or kiosk automation.
 
 `npm run sync:content` now performs an online, allowlisted six-product import; it is no longer a no-op. It replaces generated catalog JSON only after all six pages and photographs succeed. Preserve provenance and source tags. Imported content lives in `public/content/catalog.json`; make display overrides separately rather than editing generated content. Theme extraction is intentionally specific and fails if required fields disappear. `cheerio` is a development dependency used only by Node scripts.
 

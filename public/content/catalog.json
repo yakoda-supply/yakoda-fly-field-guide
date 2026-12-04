@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-04T22:43:37.651Z",
+  "fetchedAt": "2026-12-04T23:18:26.541Z",
   "flies": [
     {
       "id": "yakoda-chimera-3-pack",
@@ -85,10 +85,48 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/products/yakoda-chimera-cinnamon-hero-2.jpg?v=1712263089",
         "sha256": "792acc971b24eb4bc07d5966d60965c45357e7aacda73f30d1e0ca19b9c552db"
       },
+      "colors": [
+        {
+          "name": "Cinnamon",
+          "variantId": "39796477132887",
+          "image": {
+            "path": "media/images/yakoda-chimera-3-pack-792acc971b24.jpg",
+            "alt": "The Chimera — Cinnamon",
+            "width": 1400,
+            "height": 1050,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/products/yakoda-chimera-cinnamon-hero-2.jpg?v=1712263089",
+            "sha256": "792acc971b24eb4bc07d5966d60965c45357e7aacda73f30d1e0ca19b9c552db"
+          }
+        },
+        {
+          "name": "Purple",
+          "variantId": "40145806196823",
+          "image": {
+            "path": "media/images/yakoda-chimera-3-pack-a732ca8256b4.jpg",
+            "alt": "The Chimera — Purple",
+            "width": 1400,
+            "height": 1050,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/products/yakoda-chimera-purple-hero-3.jpg?v=1713219273",
+            "sha256": "a732ca8256b49488e19abad082dddf4b3ddcc2a5457379928775e9730256d772"
+          }
+        },
+        {
+          "name": "Black",
+          "variantId": "39796477165655",
+          "image": {
+            "path": "media/images/yakoda-chimera-3-pack-fef8b1834c8e.jpg",
+            "alt": "The Chimera — Black",
+            "width": 1400,
+            "height": 1050,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/products/yakoda-chimera-black-hero-2.jpg?v=1713219273",
+            "sha256": "fef8b1834c8ed8d1a2e0a69e94c580317e010d70893289c776c519c5afd059c4"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-chimera-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "14ebcf9c5af3936b31be92f8704702ce811b7f78b437848c1f0769de4df81b35"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "f405642b62f0a58b426bcbe1713b2c2e26327a279deda31e7d202dc79d8b08af"
       }
     },
     {
@@ -176,10 +214,48 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-creeky-crawler-green-1.jpg?v=1782738439",
         "sha256": "696428ce343a0b03fd4db841798a819d2f9505357a0f65fff93555267b6f23a5"
       },
+      "colors": [
+        {
+          "name": "Green",
+          "variantId": "43991244374103",
+          "image": {
+            "path": "media/images/yakoda-creeky-crawler-3-pack-696428ce343a.jpg",
+            "alt": "The Creeky Crawler — Green",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-creeky-crawler-green-1.jpg?v=1782738439",
+            "sha256": "696428ce343a0b03fd4db841798a819d2f9505357a0f65fff93555267b6f23a5"
+          }
+        },
+        {
+          "name": "Blue",
+          "variantId": "43313454383191",
+          "image": {
+            "path": "media/images/yakoda-creeky-crawler-3-pack-4b436c22d6b2.jpg",
+            "alt": "The Creeky Crawler — Blue",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-creeky-crawler-blue-1_bf691e0f-4ae1-4eb4-85ff-95c2e7371cfb.jpg?v=1778711325",
+            "sha256": "4b436c22d6b22088c659dcb32c1b1c4a83267371df88ee5d47c33ded247ebc69"
+          }
+        },
+        {
+          "name": "Pink",
+          "variantId": "43938220408919",
+          "image": {
+            "path": "media/images/yakoda-creeky-crawler-3-pack-6f44fa51822c.jpg",
+            "alt": "The Creeky Crawler — Pink",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-creeky-crawler-pink-1.jpg?v=1781204097",
+            "sha256": "6f44fa51822cea51d5dbb9d9f0965d52d386e8661391b5856ee8e8e02f9ee11d"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-creeky-crawler-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "63303c49442165a517c3b592906760bfa0b8fe4540cf71be63d2178b805e2a24"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "23572b5b3295a7122f692cbfa896d0e796559291ac31d2865ec34b9197f48f41"
       }
     },
     {
@@ -259,10 +335,24 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-funky-p-black-bg-2.jpg?v=1737331988",
         "sha256": "9de0df500ebaf7628278675fe38f89b49a3d31be86721eb8d7508e265f449fe8"
       },
+      "colors": [
+        {
+          "name": "Natural",
+          "variantId": "40248809455703",
+          "image": {
+            "path": "media/images/yakoda-funky-p-3-pack-9de0df500eba.jpg",
+            "alt": "The Funky P — Natural",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-funky-p-black-bg-2.jpg?v=1737331988",
+            "sha256": "9de0df500ebaf7628278675fe38f89b49a3d31be86721eb8d7508e265f449fe8"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-funky-p-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "cfbfee8daa8ad1a246d9a3b5347a4bb5115dd1315287f9634427d7265d0bf4f5"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "28043925f070bb4079d6ca289bbf1cfde2662078800938c4f9a5bcb459f0178e"
       }
     },
     {
@@ -348,10 +438,24 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-purple-reign-black-bg.jpg?v=1712264145",
         "sha256": "0595514b0bc8deb5af3c58b146366651be35a29a58efe3e262e206a39471e6e0"
       },
+      "colors": [
+        {
+          "name": "Purple",
+          "variantId": "39313088348247",
+          "image": {
+            "path": "media/images/yakoda-purple-reign-3-pack-0595514b0bc8.jpg",
+            "alt": "The Purple Reign — Purple",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-purple-reign-black-bg.jpg?v=1712264145",
+            "sha256": "0595514b0bc8deb5af3c58b146366651be35a29a58efe3e262e206a39471e6e0"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-purple-reign-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "37f36153d3024294b39180cce6b27bda042a69f0ef8e1242205fef82fe71025c"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "68cb77bd2cbd1e5faa836e65c96fcc076a39e7e34b655467972e8afceb6bb4d1"
       }
     },
     {
@@ -447,10 +551,120 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-purple-chartreuse-black-bg.jpg?v=1712338408",
         "sha256": "fa3f0624ab54efebfb26cbb7f9e4c501f4ab845fbca9c0e87c89dcf11c5278ee"
       },
+      "colors": [
+        {
+          "name": "Purple with Chartreuse Bead",
+          "variantId": "40174855258199",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-fa3f0624ab54.jpg",
+            "alt": "The Micro Bugger — Purple with Chartreuse Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-purple-chartreuse-black-bg.jpg?v=1712338408",
+            "sha256": "fa3f0624ab54efebfb26cbb7f9e4c501f4ab845fbca9c0e87c89dcf11c5278ee"
+          }
+        },
+        {
+          "name": "Purple with Orange Bead",
+          "variantId": "40174305476695",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-176ce97555c8.jpg",
+            "alt": "The Micro Bugger — Purple with Orange Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-purple-orange-black-bg.jpg?v=1713220444",
+            "sha256": "176ce97555c865b0a3bfc06d568e78121c40e742343f4aaf4f4d8e39768b430c"
+          }
+        },
+        {
+          "name": "Purple with Nickel Bead",
+          "variantId": "40174855290967",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-24aea0a53022.jpg",
+            "alt": "The Micro Bugger — Purple with Nickel Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-purple-black-nickel-black-bg.jpg?v=1713220444",
+            "sha256": "24aea0a530224d089cd1facdbfe921a0ed6fb3e54ba7b5c22074c7ae749d653b"
+          }
+        },
+        {
+          "name": "Black with Chartreuse Bead",
+          "variantId": "40174305411159",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-cb9dbbe16a98.jpg",
+            "alt": "The Micro Bugger — Black with Chartreuse Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-black-chartreuse-black-bg.jpg?v=1713220444",
+            "sha256": "cb9dbbe16a987fadc9955be90e3b2babe26171933712cd08d173ba7b46129d52"
+          }
+        },
+        {
+          "name": "Black with Orange Bead",
+          "variantId": "40174305378391",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-40eacafe37d8.jpg",
+            "alt": "The Micro Bugger — Black with Orange Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-black-orange-black-bg.jpg?v=1713220444",
+            "sha256": "40eacafe37d87c5c90c8feb0baff08213f0fe30a844ab8cab80cef4db311571f"
+          }
+        },
+        {
+          "name": "Black with Nickel Bead",
+          "variantId": "40174305443927",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-93bc93765da3.jpg",
+            "alt": "The Micro Bugger — Black with Nickel Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-black-black-nickel-black-bg.jpg?v=1713220444",
+            "sha256": "93bc93765da3b20da86e0e1269ca4cf10490e50eab9debc4485593f5327c5fc7"
+          }
+        },
+        {
+          "name": "Olive with Chartreuse Bead",
+          "variantId": "40174291091543",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-b7a22ffa4c66.jpg",
+            "alt": "The Micro Bugger — Olive with Chartreuse Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-olive-chartreuse-black-bg.jpg?v=1713220444",
+            "sha256": "b7a22ffa4c662bf9ba5312126aed320c18f06671d3d5a680856a81fb4c7a0347"
+          }
+        },
+        {
+          "name": "Olive with Orange Bead",
+          "variantId": "40174290993239",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-4460f7715ac6.jpg",
+            "alt": "The Micro Bugger — Olive with Orange Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-olive-orange-black-bg.jpg?v=1713220444",
+            "sha256": "4460f7715ac66f1da6bb4adbafd007444d5acaf75cc76dd72281701e210a82da"
+          }
+        },
+        {
+          "name": "Olive with Copper Bead",
+          "variantId": "40202158506071",
+          "image": {
+            "path": "media/images/yakoda-micro-bugger-3-pack-a643e3ee8b77.jpg",
+            "alt": "The Micro Bugger — Olive with Copper Bead",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-micro-bugger-olive-copper-black-bg.jpg?v=1713220444",
+            "sha256": "a643e3ee8b77c0e44c67ac91aab4adb8421bd453af915287bce0f668c4e2975e"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-micro-bugger-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "11ecb0380b36454a6b10f30dfe7ad695b045f8b43888a65eef059acedb66585d"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "9d7c46831cde5385fa997b4338bfbe6a55f422351e0271e3e06943239d368f81"
       }
     },
     {
@@ -538,10 +752,24 @@
         "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-quick-caddis-black-bg.jpg?v=1712337085",
         "sha256": "05739b34c88e5ec0db4a2979d0db55541d38c35249033e41fff1f899a46fd65e"
       },
+      "colors": [
+        {
+          "name": "Olive",
+          "variantId": "39313082974295",
+          "image": {
+            "path": "media/images/yakoda-quick-caddis-3-pack-05739b34c88e.jpg",
+            "alt": "The Quick Caddis — Olive",
+            "width": 2000,
+            "height": 1500,
+            "sourceUrl": "https://yakodasupply.com/cdn/shop/files/yakoda-quick-caddis-black-bg.jpg?v=1712337085",
+            "sha256": "05739b34c88e5ec0db4a2979d0db55541d38c35249033e41fff1f899a46fd65e"
+          }
+        }
+      ],
       "source": {
         "url": "https://yakodasupply.com/products/yakoda-quick-caddis-3-pack",
-        "fetchedAt": "2026-12-04T22:43:37.651Z",
-        "htmlSha256": "94b9b96aa957a756a9ff81548c39e47323f029f91fbdd7ac81a4286893bccce2"
+        "fetchedAt": "2026-12-04T23:18:26.541Z",
+        "htmlSha256": "7d36e460cb00d2265c64b94728dbcee3d27b89943b1105ed9ce6f4640c6a6d35"
       }
     }
   ]

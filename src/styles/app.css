@@ -37,7 +37,7 @@ h1:focus { outline: none; }
 .detail-navigation button { border: 0; padding-inline: 0; font-size: .9rem; }
 .fly-exhibit { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; }
 .photo-stage { margin: 0; position: sticky; top: 0; background: #000; }
-.photo-stage img { display: block; width: 100%; height: min(74vh, 900px); min-height: 360px; object-fit: contain; }
+.photo-stage .variant-photo { display: block; width: 100%; height: min(74vh, 900px); min-height: 360px; object-fit: contain; }
 .photo-stage figcaption { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1.25rem, 3vw, 3rem); color: var(--color-muted); font-size: .85rem; }
 .photo-stage figcaption span { font-size: .75rem; }
 .field-guide { padding: clamp(1.25rem, 3vw, 3rem); padding-top: 1.5rem; min-width: 0; }
@@ -68,7 +68,7 @@ h1:focus { outline: none; }
 @media (max-width: 900px) {
   .fly-exhibit { grid-template-columns: 1fr; }
   .photo-stage { position: static; }
-  .photo-stage img { height: auto; min-height: 0; max-height: 60vh; }
+  .photo-stage .variant-photo { height: auto; min-height: 0; max-height: 60vh; }
   .field-guide { padding-top: 2rem; }
   .guide-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -76,4 +76,18 @@ h1:focus { outline: none; }
   .guide-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-stage figcaption { display: none; }
   .detail-navigation .eyebrow { font-size: .7rem; }
+}
+
+.variant-stage { position: relative; }
+.color-overlay { position: absolute; inset: auto 0 0; padding: 2.5rem 1.25rem 1rem; background: linear-gradient(transparent, rgba(0,0,0,.95)); }
+.color-label { margin: 0 0 .65rem; color: var(--color-muted); font-size: .8rem; }
+.color-label span { color: var(--color-text); margin-left: .75rem; }
+.color-choices { display: flex; gap: .5rem; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
+.color-choices button { flex: 0 0 auto; display: flex; align-items: center; gap: .5rem; max-width: 210px; padding: .35rem .65rem .35rem .35rem; background: #111; border-color: #515653; min-height: 56px; text-align: left; font-size: .8rem; }
+.color-choices button[aria-pressed="true"] { border-color: #e6eae5; background: #29312c; }
+.color-choices button img { display: block; width: 56px; height: 42px; object-fit: contain; }
+.color-choices button span { max-width: 120px; }
+.photo-stage .variant-photo { padding-bottom: 100px; height: min(80vh, 1000px); }
+@media (max-width: 900px) {
+  .photo-stage .variant-photo { height: auto; max-height: none; padding-bottom: 116px; }
 }

@@ -9,6 +9,19 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const handles = ['chimera', 'creeky-crawler', 'funky-p', 'purple-reign', 'micro-bugger', 'quick-caddis'].map(name => `yakoda-${name}-3-pack`);
 const clean = text => text.replace(/\s+/g, ' ').trim();
 
+export function colorPhotographs(product) {
+  const index = product.options.findIndex(option => option.toLowerCase() === 'color');
+  if (index < 0) return [];
+  return [...new Set(product.variants.map(variant => variant.options[index]))].map(name => {
+    const variants = product.variants.filter(variant => variant.options[index] === name);
+    const variant = variants.find(item => item.featured_image?.src);
+    if (!variant) throw new Error(`${product.handle}: missing variant photograph for ${name}`);
+    const image = variant.featured_image;
+    if (!image.width || !image.height) throw new Error(`Missing image dimensions for ${name}`);
+    return { name, variantId: String(variant.id), src: image.src, width: image.width, height: image.height };
+  });
+}
+
 export function parseProduct(html, handle) {
   const $ = load(html);
   $('br').replaceWith(' ');
@@ -39,7 +52,7 @@ export function parseProduct(html, handle) {
   }));
   const hero = product.media.find(media => media.src === product.featured_image);
   if (!hero || hero.media_type !== 'image') throw new Error(`${handle}: no product photograph`);
-  return { id: handle, productId: String(product.id), name, productTitle: product.title, type, sourceTags: product.tags, description, fishingTips, attributes, options, pairings, imageSource: hero.src, imageWidth: hero.width, imageHeight: hero.height };
+  return { id: handle, productId: String(product.id), name, productTitle: product.title, type, sourceTags: product.tags, description, fishingTips, attributes, options, pairings, colorSources: colorPhotographs(product), imageSource: hero.src, imageWidth: hero.width, imageHeight: hero.height };
 }
 
 async function download(url) {
@@ -57,19 +70,31 @@ async function sync() {
     const sourceUrl = `https://yakodasupply.com/products/${handle}`;
     const html = await (await download(sourceUrl)).text();
     const fly = parseProduct(html, handle);
-    const imageUrl = new URL(fly.imageSource, sourceUrl).href;
-    const response = await download(imageUrl);
-    if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('Expected image response');
-    const bytes = Buffer.from(await response.arrayBuffer());
-    const hash = createHash('sha256').update(bytes).digest('hex');
-    const extension = path.extname(new URL(imageUrl).pathname);
-    if (!['.jpg', '.jpeg', '.png', '.webp'].includes(extension)) throw new Error('Unsupported photograph format');
-    const localPath = `media/images/${handle}-${hash.slice(0,12)}${extension}`;
-    await mkdir(path.join(root, 'public/media/images'), { recursive: true });
-    await writeFile(path.join(root, 'public', localPath), bytes);
-    const { imageSource, imageWidth, imageHeight, ...content } = fly;
-    flies.push({ ...content, image: { path: localPath, alt: `${fly.name} — product photograph`, width: imageWidth, height: imageHeight, sourceUrl: imageUrl, sha256: hash }, source: { url: sourceUrl, fetchedAt, htmlSha256: createHash('sha256').update(html).digest('hex') } });
-    console.log(`${fly.name}: ${fly.type}, ${Object.keys(fly.attributes).length} guide attributes, ${bytes.length} image bytes`);
+    const images = new Map();
+    async function saveImage(src, width, height, alt) {
+      const imageUrl = new URL(src, sourceUrl).href;
+      if (images.has(imageUrl)) return { ...images.get(imageUrl), alt };
+      const response = await download(imageUrl);
+      if (!response.headers.get('content-type')?.startsWith('image/')) throw new Error('Expected image response');
+      const bytes = Buffer.from(await response.arrayBuffer());
+      const hash = createHash('sha256').update(bytes).digest('hex');
+      const extension = path.extname(new URL(imageUrl).pathname);
+      if (!['.jpg', '.jpeg', '.png', '.webp'].includes(extension)) throw new Error('Unsupported photograph format');
+      const localPath = `media/images/${handle}-${hash.slice(0,12)}${extension}`;
+      await mkdir(path.join(root, 'public/media/images'), { recursive: true });
+      await writeFile(path.join(root, 'public', localPath), bytes);
+      const image = { path: localPath, alt, width, height, sourceUrl: imageUrl, sha256: hash };
+      images.set(imageUrl, image);
+      return image;
+    }
+    const { imageSource, imageWidth, imageHeight, colorSources, ...content } = fly;
+    const image = await saveImage(imageSource, imageWidth, imageHeight, `${fly.name} — product photograph`);
+    const colors = [];
+    for (const color of colorSources) {
+      colors.push({ name: color.name, variantId: color.variantId, image: await saveImage(color.src, color.width, color.height, `${fly.name} — ${color.name}`) });
+    }
+    flies.push({ ...content, image, colors, source: { url: sourceUrl, fetchedAt, htmlSha256: createHash('sha256').update(html).digest('hex') } });
+    console.log(`${fly.name}: ${colors.length} colors, ${images.size} photographs`);
   }
   // Publish the catalog only after every page and photograph succeeds.
   const catalog = path.join(root, 'public/content/catalog.json');

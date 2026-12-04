@@ -39,3 +39,9 @@ Open directly to the collection for this design phase. Use a dark, edge-to-edge 
 ## Individual fly view
 
 The detail screen now uses a large uncropped photograph beside a four-section Field Guide: The pattern, Fish it, Field notes and Pair it with. Section buttons are at least 56 CSS pixels tall; fishing tips are numbered, attributes and options are grouped, and locally available pairings have photo buttons. Unimported pairings remain text. On wide screens the photo stays visible while the guide scrolls; narrow screens stack photo above content with a single page scroll. Opening another fly resets to The pattern and the top of the page. Returning to the collection restores the original card focus and active filter. No motion, new content downloads or dependencies were added.
+
+## Interactive colors
+
+Color now appears as labeled photograph choices over the main image, rather than a duplicate Field Notes row. Selecting a color switches to the source variant's featured image; no recoloring or inferred image matching is used. The importer finds the Color option by name, groups variants across sizes, and requires a featured photograph for each color before publishing the catalog. Local `colors` records include name, source variant ID and image provenance. The six-fly sample has 18 color entries; existing hero photos are reused when identical. All photography stays local at runtime.
+
+Controls have visible selection, accessible names, keyboard operation and 56px minimum height. Longer lists scroll horizontally. Changing Field Guide sections preserves color; opening a new fly resets to its hero-matching color (or first source color). Single-color flies show their one labeled photograph choice. Source option data remains intact even though the duplicate Color row is hidden in Field Notes.

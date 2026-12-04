@@ -21,7 +21,7 @@ npm run sync:content
 npm test
 ```
 
-The production preview is http://127.0.0.1:4173. `sync:content` downloads the six allowlisted public product pages and one photograph per fly. It updates the generated local catalog after all downloads succeed. Rebuild afterward to update production preview. Internet is required for synchronization. Build output lives in `dist/`. Vite preview is for local verification, not the final unattended kiosk server.
+The production preview is http://127.0.0.1:4173. `sync:content` downloads the six allowlisted public product pages and hero and color-variant photographs per fly. It updates the generated local catalog after all downloads succeed. Rebuild afterward to update production preview. Internet is required for synchronization. Build output lives in `dist/`. Vite preview is for local verification, not the final unattended kiosk server.
 
 ## Project layout
 
@@ -30,7 +30,7 @@ The production preview is http://127.0.0.1:4173. `sync:content` downloads the si
 - `src/styles/tokens.css`: CSS tokens for the evolving dark photographic exhibit.
 - `src/styles/app.css`: minimal responsive styling and touch targets.
 - `public/content/catalog.json`: generated six-product catalog with Field Guide text, attributes, sizes/colors, pairings and source provenance.
-- `public/media/images/`, `videos/`, `fonts/`: local assets; images contains six source photographs. Videos and fonts are reserved for future use.
+- `public/media/images/`, `videos/`, `fonts/`: local assets; images contains source hero and color-variant photographs. Videos and fonts are reserved for future use.
 - `scripts/sync-content.mjs`: separate maintainer-only importer using Cheerio to parse public HTML.
 - `AGENTS.md`: persistent requirements and development constraints.
 
