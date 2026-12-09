@@ -79,3 +79,5 @@ After 90 seconds without pointer, touch, keyboard or scrolling activity, the dis
 A subtle My list link with an entry count stays in the header while browsing. Use + My list on collection tiles, fly pages or recommended pairings. The add dialog offers optional source option fields (color, size and any other product options), prefilled only with selections explicitly made on the current fly page. Choose Add fly only to omit them. Sizes in Field Notes are now selectable and can be toggled off.
 
 Identical product/preferences are deduplicated; distinct preferences and fly-only entries can coexist. Entries can be removed. Pairings outside the sample can be saved by product ID and name without invented options or photography. The list is an in-memory visitor shortlist and clears on reload or the 90-second inactivity reset. It does not check stock or validate that a combination is an available SKU; no checkout, export or sharing has been added.
+
+The Yakoda Fly Field Guide header button returns to attract mode and resets the visitor session, including My list, just like inactivity.

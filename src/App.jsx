@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import FlyDetail from './components/FlyDetail.jsx';
 import AttractMode from './components/AttractMode.jsx';
 import display from './config/display.json';
@@ -40,19 +40,21 @@ export default function App() {
     if (!selected && lastCard.current) document.getElementById(lastCard.current)?.focus();
   }, [selected]);
 
+  const returnToAttract = useCallback(() => {
+    lastCard.current = null;
+    setSelected(null);
+    setType('All flies');
+    setEntries([]);
+    setAdding(null);
+    setListOpen(false);
+    setNotice('');
+    setAttract(true);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
     if (attract) return;
-    const timer = createInactivityTimer(() => {
-      lastCard.current = null;
-      setSelected(null);
-      setType('All flies');
-      setEntries([]);
-      setAdding(null);
-      setListOpen(false);
-      setNotice('');
-      setAttract(true);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, display.inactivityTimeoutMs);
+    const timer = createInactivityTimer(returnToAttract, display.inactivityTimeoutMs);
     const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'];
     events.forEach(event => window.addEventListener(event, timer.reset, { passive: true, capture: true }));
     document.addEventListener('visibilitychange', timer.check);
@@ -61,7 +63,7 @@ export default function App() {
       events.forEach(event => window.removeEventListener(event, timer.reset, true));
       document.removeEventListener('visibilitychange', timer.check);
     };
-  }, [attract]);
+  }, [attract, returnToAttract]);
 
   useEffect(() => {
     if (!attract) collectionHeading.current?.focus({ preventScroll: true });
@@ -87,7 +89,7 @@ export default function App() {
 
   return (
     <main className={selected ? 'detail-view' : 'collection-view'}>
-      <header className="masthead"><p className="brand">Yakoda <span>Fly Field Guide</span></p>{!selected && <p className="invitation">Touch a fly. Get to know it.</p>}<button className="my-list-link" onClick={() => setListOpen(true)}>My list <span>{entries.length}</span></button></header>
+      <header className="masthead"><button className="brand brand-home" onClick={returnToAttract} aria-label="Yakoda Fly Field Guide — return to attract screen">Yakoda <span>Fly Field Guide</span></button><button className="my-list-link" onClick={() => setListOpen(true)}>My list <span>{entries.length}</span></button></header>
       {selected ? (
         <FlyDetail key={selected.id} fly={selected} flies={flies} onBack={() => setSelected(null)} onRelated={setSelected} onAdd={requestAdd} />
       ) : (

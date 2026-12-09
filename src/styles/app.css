@@ -133,3 +133,5 @@ h1:focus { outline: none; }
 .saved-flies button { border: 0; font-size: .8rem; }
 .list-notice { position: fixed; bottom: .5rem; left: 1rem; background: #18201b; font-size: .8rem; padding: .5rem 1rem; border-radius: 999px; pointer-events: none; z-index: 6; }
 .list-notice:empty { display: none; }
+
+.brand-home { border: 0; padding: .5rem 0; text-align: left; min-height: var(--touch-target); }
