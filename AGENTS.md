@@ -20,11 +20,11 @@ Build a touchscreen-friendly, educational fly catalog for Yakoda retail, in-pers
 - Preserve existing user files and edits; make focused changes. Use Git for reviewable local work, never overwrite unrelated files.
 - Do not invent product facts or substitute generated photography for actual Yakoda product assets.
 
-## Future behavior (not built in the scaffold)
-- Attract mode: full-screen local photography, restrained transitions, roughly 10–15 seconds per image, subtle tap-to-explore prompt; optional silent video later.
+## Experience and deployment
+- Attract mode is implemented: local hero photographs crossfade every 12 seconds with a bold title and tap-to-explore prompt. Pause control and reduced-motion styling are included; silent video remains future work.
 - Interactive mode: filterable collection and reusable fly detail screen populated from local data.
 - Details may include background, fishing guidance, sizes/colors, water type, imitation, life stage, species and recommended pairings when verified in source content.
-- Configurable inactivity return to attract mode, clearing filters, detail and gallery selections for the next visitor. Timeout to be confirmed with reading-time tests.
+- Inactivity returns to attract mode after 90 seconds and clears filters, detail and color selections. Timings live in `src/config/display.json`; rebuild after editing. Validate reading time in a retail pilot.
 - Kiosk deployment eventually needs automatic startup, power-loss recovery and long unattended/offline testing.
 
 ## Current scope and verification

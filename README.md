@@ -67,3 +67,9 @@ No Tailwind, UI library, TypeScript, database, CMS, cloud backend, router or glo
 - `git diff --check`: whitespace review for tracked changes.
 
 Use the lockfile and `npm ci` for repeatable installations. Follow [Vite's documentation](https://vite.dev/guide/) for development tooling.
+
+## Attract mode
+
+The display starts with a full-viewport slideshow of the six local hero photographs, a bold Fly Field Guide title and a Tap to explore prompt. Tap anywhere on the main invitation (or press Enter/Space) to enter the collection. A discreet Pause control stops rotation. Images crossfade every 12 seconds; reduced-motion preferences disable fading.
+
+After 90 seconds without pointer, touch, keyboard or scrolling activity, the display returns to attract mode and clears the previous visitor's filter, fly, section and color selections. The timer also checks elapsed time when a suspended tab resumes. Configure `slideDurationMs` and `inactivityTimeoutMs` in `src/config/display.json`, then rebuild. These defaults need real reading-time testing before deployment. The slideshow fills the browser viewport; browser chrome/OS kiosk lockdown remains a deployment task.

@@ -34,7 +34,7 @@ The importer is intentionally restricted to these six handles. Network responses
 
 ## Interface decisions
 
-Open directly to the collection for this design phase. Use a dark, edge-to-edge two-column grid (one column on narrow screens), uncropped source photos, small overlaid names, quiet underline-style type filters and a simple detail view. Detailed attributes stay in the Field Guide rather than the collection cards. System typography remains provisional. Related flies within the sample can be opened; other pairings appear as text. Back navigation preserves the active filter and restores focus to the originating card. This is a functional starting point, not an approved visual system. Attract mode and inactivity handling remain deferred.
+The app now opens in attract mode, with one tap into this collection. Use a dark, edge-to-edge two-column grid (one column on narrow screens), uncropped source photos, small overlaid names, quiet underline-style type filters and a simple detail view. Detailed attributes stay in the Field Guide rather than the collection cards. System typography remains provisional. Related flies within the sample can be opened; other pairings appear as text. Back navigation preserves the active filter and restores focus to the originating card. This is a functional starting point, not an approved visual system. Attract mode and inactivity handling are now implemented; see the README for timings.
 
 ## Individual fly view
 
