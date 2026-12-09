@@ -24,7 +24,7 @@ Build a touchscreen-friendly, educational fly catalog for Yakoda retail, in-pers
 - Attract mode is implemented: local hero photographs crossfade every 12 seconds with a bold title and tap-to-explore prompt. Pause control and reduced-motion styling are included; silent video remains future work.
 - Interactive mode: filterable collection and reusable fly detail screen populated from local data.
 - Details may include background, fishing guidance, sizes/colors, water type, imitation, life stage, species and recommended pairings when verified in source content.
-- Inactivity returns to attract mode after 90 seconds and clears filters, detail and color selections. Timings live in `src/config/display.json`; rebuild after editing. Validate reading time in a retail pilot.
+- Inactivity returns to attract mode after 90 seconds and clears the visitor list, filters, detail and color selections. Timings live in `src/config/display.json`; rebuild after editing. Validate reading time in a retail pilot.
 - Kiosk deployment eventually needs automatic startup, power-loss recovery and long unattended/offline testing.
 
 ## Current scope and verification
@@ -33,3 +33,6 @@ The initial scaffold now includes a six-fly sample, authentic local hero and col
 `npm run sync:content` now performs an online, allowlisted six-product import; it is no longer a no-op. It replaces generated catalog JSON only after all six pages and photographs succeed. Preserve provenance and source tags. Imported content lives in `public/content/catalog.json`; make display overrides separately rather than editing generated content. Theme extraction is intentionally specific and fails if required fields disappear. `cheerio` is a development dependency used only by Node scripts.
 
 Run `npm test` and `npm run build` after relevant changes. Run content synchronization only when refreshing source data, then rebuild the preview. Inspect collection filtering, detail navigation, keyboard focus and local photographs in the browser. Verify internet independence using a local server; distinguish it from a serverless PWA. See `docs/content-inspection.md` for extraction limitations and sample decisions.
+
+## Visitor list
+My list is a per-visitor in-memory shortlist, available from the sticky header. Add actions belong on collection tiles, individual fly pages and every recommended pairing (including unimported products). Preserve only explicitly chosen preferences; the default hero image is not a color selection. Offer fly-only saving. Distinguish variant selections but deduplicate identical product/preferences. Keep list data offline; reload or inactivity resets it for the next visitor. These are preferences, not a cart, stock check or guaranteed SKU combination.
