@@ -1,10 +1,10 @@
 # Yakoda Fly Field Guide
 
-A local, touchscreen-friendly fly catalog for Yakoda retail spaces, events and eventually wholesale displays. Education and photography lead the experience. The current prototype uses six real flies and photographs as a working design canvas. Styling remains provisional.
+An offline, touchscreen-friendly fly catalog for Yakoda retail spaces, events and future wholesale displays. Visitors explore real macro photography and Field Guide content, filter flies and take a shortlist away via QR. The current sample contains six flies; the experience is educational, not ecommerce checkout.
 
-## Start locally
+## Run locally
 
-Use Node 24 (see `.nvmrc`) and npm. The project requires Node 22.12 or newer; initial setup uses Node 24.13.1.
+Use Node 24 (`.nvmrc`) and npm; package engines require Node 22.12 or newer.
 
 ```sh
 cd "/Users/justinfuller/Documents/ChatGPT/💻 Code/yakoda-fly-display"
@@ -12,72 +12,53 @@ npm ci
 npm run dev -- --port 5173 --strictPort
 ```
 
-Open http://127.0.0.1:5173. Edit the application and review changes directly in the browser. Figma is optional. Internet is needed to install dependencies initially, not to run the installed app. Stop a server with Ctrl+C.
+Open [development preview](http://127.0.0.1:5173/). Development changes reload automatically. Stop with Ctrl+C.
+
+For a production-build preview:
 
 ```sh
 npm run build
 npm run preview -- --port 4173 --strictPort
-npm run sync:content
-npm test
 ```
 
-The production preview is http://127.0.0.1:4173. `sync:content` downloads the six allowlisted public product pages and hero and color-variant photographs per fly. It updates the generated local catalog after all downloads succeed. Rebuild afterward to update production preview. Internet is required for synchronization. Build output lives in `dist/`. Vite preview is for local verification, not the final unattended kiosk server.
+Open [production preview](http://127.0.0.1:4173/). **Rebuild after source changes to update this preview.** Vite preview is not the final unattended kiosk server.
 
-## Project layout
+## Stack and structure
 
-- `src/App.jsx`: photo collection, type filters and Field Guide details with back navigation.
-- `src/components/FlyDetail.jsx`: photographic stage and four touch-friendly Field Guide sections.
-- `src/styles/tokens.css`: CSS tokens for the evolving dark photographic exhibit.
-- `src/styles/app.css`: minimal responsive styling and touch targets.
-- `public/content/catalog.json`: generated six-product catalog with Field Guide text, attributes, sizes/colors, pairings and source provenance.
-- `public/media/images/`, `videos/`, `fonts/`: local assets; images contains source hero and color-variant photographs. Videos and fonts are reserved for future use.
-- `scripts/sync-content.mjs`: separate maintainer-only importer using Cheerio to parse public HTML.
-- `AGENTS.md`: persistent requirements and development constraints.
+React 19, Vite 8, JavaScript and plain CSS. `qrcode` generates codes locally. Cheerio handles online content import; Playwright and jsQR support development checks. Inter and IBM Plex Mono are bundled locally with licenses.
 
-Vite copies `public/` into `dist/`. The UI reads catalog JSON from the local server, keeping content separate from presentation. No remote media, fonts, product requests or API credentials are included.
+| Location | Purpose |
+| --- | --- |
+| `src/App.jsx` | Catalog loading, collection, navigation, filters and visitor state |
+| `src/components/` | Shared Header, AttractMode, FlyDetail, ExploreBy, VisitorList and ListQr |
+| `src/lib/` | Product names, list identity, QR text and inactivity helpers |
+| `src/styles/` | Tokens, local font declarations and responsive CSS |
+| `src/config/display.json` | Slideshow and inactivity timings |
+| `public/content/catalog.json` | Generated catalog and source provenance |
+| `public/media/` | Local photographs and fonts; video directory reserved |
+| `scripts/sync-content.mjs` | Online allowlisted content importer |
+| `scripts/tests/`, `scripts/qa/` | Unit/content checks and browser scripts |
+| `docs/content-inspection.md` | Source extraction details and limitations |
+| `AGENTS.md`, `PROJECT_STATUS.md` | Project conventions and development handoff |
 
-## Content workflow
+## Content and offline operation
 
-The eventual source of truth is the [Yakoda fly collection](https://yakodasupply.com/collections/flies) and each product's Fly Field Guide, starting with [the Chimera](https://yakodasupply.com/products/yakoda-chimera-3-pack).
+Sources: [Yakoda flies](https://yakodasupply.com/collections/flies) and product Fly Field Guides, starting with [Chimera](https://yakodasupply.com/products/yakoda-chimera-3-pack).
 
-The Node script retrieves, normalizes and validates source content and downloads media while online. The display will use only the resulting local files. The sample uses public-page extraction. An authenticated API may be more robust later; underlying metafield names have not been verified. Credentials must never ship to displays. Keep display-specific media selections and future overrides distinct from imported source content.
+`npm run sync:content` intentionally downloads six allowlisted product pages and photographs and replaces the generated catalog after all succeed. It requires internet; rebuild afterward. Public HTML extraction is theme-specific; Shopify metafield/API mappings have not been verified. Presentation overrides belong in app code, not generated content.
 
-Six allowlisted products have been imported. See `docs/content-inspection.md` for verified fields, source URLs and extraction limitations. No full-catalog import is included.
+Offline means serving installed app files, JSON, images and fonts over localhost with external networking unavailable. Do not open `dist/index.html` via `file://`. Dependencies and content updates need connectivity; runtime does not. No service worker/PWA or cloud service is required. Browser DevTools' blanket Offline mode may also block localhost, so it is not equivalent to disconnecting external networking.
 
-## Offline and deployment decisions
+To expand the sample intentionally, run `npm run sync:content -- --expand`. This discovers products in All Flies that also belong to Yakoda Originals or Yakoda Essentials and have a source title ending in `(2-Pack)` or `(3-Pack)`. Assortments and subscriptions are excluded; sold-out patterns are included. Expanded imports allow incomplete Field Guides and retain only available source content; empty guide sections are hidden. Source product data and photographs must still pass validation before the catalog is replaced. The command requires internet access. Without `--expand`, the importer still refreshes only the original six products.
 
-Offline means the app, JSON and media reside on the display computer and are served over localhost without internet. Do not open `dist/index.html` using `file://`. A service worker/PWA is not needed for this local-server approach and is deferred. Installation, updating dependencies and future content synchronization require connectivity. The final local server, automatic boot, kiosk lock-down and hardware remain to be selected.
+## Optional validation commands
 
-For an offline check, build and start preview, disconnect external networking while leaving localhost available, reload, and filter the collection, open a fly and return to the collection. The catalog must load and requests must stay on localhost. Browser developer tools' blanket Offline setting can also block localhost, so it is not equivalent to disconnecting the internet in this architecture.
+Choose validation appropriate to the task and the user's development preferences; these commands are not a requirement for every visual edit.
 
-## Scope and next steps
-
-Implemented: React + Vite + JavaScript, plain CSS tokens, six real fly records and local photographs, source provenance, type filters, basic detail views and an online Node importer. The collection is the initial screen for design iteration.
-
-Next: refine collection photography, spacing and typography in the browser. Later: richer filtering, multiple photos per fly, photographic attract mode (roughly 10–15 seconds per image), inactivity reset, media optimization and kiosk testing. Keep the experience educational; pricing, carts and checkout are outside the current scope.
-
-No Tailwind, UI library, TypeScript, database, CMS, cloud backend, router or global state package. Git is local; no remote repository or publishing is part of this setup.
-
-## Checks
-
+- `npm test`: content integrity, extraction, list behavior, inactivity and QR text/decoding checks.
 - `npm run build`: production compilation.
-- `npm test`: verify local photo hashes, required sample fields, Chimera pairings and fail-closed extraction.
-- `npm run sync:content`: refresh the sample when needed (online; replaces generated catalog).
-- Browser: collection → filter → detail → back, keyboard focus, local catalog/photos, no external runtime requests.
-- `git diff --check`: whitespace review for tracked changes.
+- `git diff --check`: whitespace review.
+- `npm run test:browser`: broader Chromium flow checks, including a real 90-second idle reset; allow about two minutes.
+- `node scripts/qa/tag-check.cjs`, `explore-check.cjs`, or `qr-check.cjs` (each under `scripts/qa/`): focused browser checks.
 
-Use the lockfile and `npm ci` for repeatable installations. Follow [Vite's documentation](https://vite.dev/guide/) for development tooling.
-
-## Attract mode
-
-The display starts with a full-viewport slideshow of the six local hero photographs, a bold Fly Field Guide title and a Tap to explore prompt. Tap anywhere on the main invitation (or press Enter/Space) to enter the collection. A discreet Pause control stops rotation. Images crossfade every 12 seconds; reduced-motion preferences disable fading.
-
-After 90 seconds without pointer, touch, keyboard or scrolling activity, the display returns to attract mode and clears the previous visitor's filter, fly, section and color selections. The timer also checks elapsed time when a suspended tab resumes. Configure `slideDurationMs` and `inactivityTimeoutMs` in `src/config/display.json`, then rebuild. These defaults need real reading-time testing before deployment. The slideshow fills the browser viewport; browser chrome/OS kiosk lockdown remains a deployment task.
-
-## My list
-
-A subtle My list link with an entry count stays in the header while browsing. Use + My list on collection tiles, fly pages or recommended pairings. The add dialog offers optional source option fields (color, size and any other product options), prefilled only with selections explicitly made on the current fly page. Choose Add fly only to omit them. Sizes in Field Notes are now selectable and can be toggled off.
-
-Identical product/preferences are deduplicated; distinct preferences and fly-only entries can coexist. Entries can be removed. Pairings outside the sample can be saved by product ID and name without invented options or photography. The list is an in-memory visitor shortlist and clears on reload or the 90-second inactivity reset. It does not check stock or validate that a combination is an available SKU; no checkout, export or sharing has been added.
-
-The Yakoda Fly Field Guide header button returns to attract mode and resets the visitor session, including My list, just like inactivity.
+Browser scripts expect preview on port 4173. Install Chromium once with `npx playwright install chromium`; scripts may save screenshots to `/tmp/`. Physical phone scanning, touchscreen sizing and unattended kiosk reliability require separate validation.

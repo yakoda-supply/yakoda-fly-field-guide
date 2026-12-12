@@ -1,15 +1,37 @@
 /* Photographic exhibit direction; continue refining with real photography. */
 :root {
-  --color-background: #080909;
-  --color-text: #f1f0eb;
+  --color-off-white: #f5f3ed;
+  --color-background: #000000;
+  --color-empty-surface: #0b0d0c;
+  --color-text: var(--color-off-white);
   --color-muted: #a7aaa7;
   --color-focus: #b7d7dc;
-  --font-body: system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-navigation: var(--font-mono);
+  --font-size-navigation: 13px;
+  --color-navigation: var(--color-muted);
+  --color-navigation-active: var(--color-text);
+  --navigation-active-line: 2px;
   --space-small: 0.75rem;
   --space-medium: 1.5rem;
   --space-large: 3rem;
   --touch-target: 48px;
+  --font-size-compact-title: 18px;
+  --font-weight-compact-title: 800;
+  --radius-container: 10px;
+  --radius-thumbnail: 6px;
   --content-width: 100rem;
   --color-divider: #292b2b;
-  --collection-gap: 2px;
+  --collection-gap: clamp(12px, 1.5vw, 24px);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-background: var(--color-off-white);
+  --color-empty-surface: #eeece5;
+  --color-text: rgb(40, 40, 40);
+  --color-muted: #616760;
+  --color-focus: #386b79;
+  --color-divider: #d4d7ce;
 }

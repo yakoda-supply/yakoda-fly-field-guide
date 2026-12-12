@@ -1,0 +1,72 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+(async () => {
+ const browser = await chromium.launch({headless: false});
+ const context = await browser.newContext({viewport:{width:1327,height:739}});
+ const page = await context.newPage();
+ const errors=[]; page.on('pageerror', e=>errors.push(e.message));
+ const button=(name)=>page.getByRole('button',{name,exact:true});
+ try {
+ await page.goto('http://127.0.0.1:4173/');
+ await button('Explore the Fly Field Guide').click();
+ await button('Add Chimera to my list').click();
+ assert.equal(await page.getByRole('group',{name:'Color',exact:true}).getByRole('button',{name:'No preference',exact:true}).getAttribute('aria-pressed'),'true');
+ await button('Add to my list').click();
+ await button('Explore Chimera').click();
+ for(const color of ['Purple','Black','Cinnamon','Purple']) {
+   await button(color).click();
+   assert.equal(await page.locator('.variant-photo').getAttribute('alt'),`Chimera — ${color}`);
+   assert.equal(await page.locator('.variant-photo').evaluate(img=>img.complete && img.naturalWidth>0),true);
+ }
+ await button('Field notes').click();
+ await button('14').click();
+ await button('+ Add to my list').click();
+ assert.equal(await page.getByRole('group',{name:'Color',exact:true}).getByRole('button',{name:'Purple',exact:true}).getAttribute('aria-pressed'),'true');
+ assert.equal(await page.getByRole('group',{name:'Size',exact:true}).getByRole('button',{name:'14',exact:true}).getAttribute('aria-pressed'),'true');
+ await button('Add to my list').click();
+ await button('+ Add to my list').click(); await button('Add to my list').click();
+ await button('My list 2').click(); assert.equal(await page.locator('.saved-flies li').count(),2);
+ await page.screenshot({path:'/tmp/qa-list-desktop.png',scale:'css'});
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('.my-list-link').evaluate(el=>el===document.activeElement),true);
+ await button('Pair it with').click();
+ await button('Add Hot Wire CDC Pheasant Tail to my list').click();
+ await button('Add to my list').click();
+ await button('My list 3').click();
+ await button('Remove Hot Wire CDC Pheasant Tail, fly only from my list').click();
+ assert.equal(await page.locator('.saved-flies li').count(),2);
+ await button('Continue exploring').click();
+ await button('Yakoda Fly Field Guide — return to attract screen').click();
+ await button('Explore the Fly Field Guide').click();
+ await button('My list 0').click(); await button('Continue exploring').click();
+ console.log('PASS desktop colors, fly-only, variant capture, duplicates, pairing, removal, Escape, manual reset');
+ const mobileContext = await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ const mobile = await mobileContext.newPage();
+ mobile.on('pageerror', e=>errors.push(e.message));
+ await mobile.goto('http://127.0.0.1:4173/');
+ await mobile.getByRole('button',{name:'Explore the Fly Field Guide',exact:true}).tap();
+ await mobile.getByRole('button',{name:'Explore Micro Bugger',exact:true}).tap();
+ await mobile.getByRole('button',{name:'Olive with Copper Bead',exact:true}).tap();
+ await mobile.screenshot({path:'/tmp/qa-mobile-color.png',scale:'css'});
+ assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true);
+ assert.equal(await mobile.locator('.variant-photo').getAttribute('alt'),'Micro Bugger — Olive with Copper Bead');
+ await mobile.getByRole('button',{name:'+ Add to my list',exact:true}).tap();
+ await mobile.screenshot({path:'/tmp/qa-mobile-dialog.png',scale:'css'});
+ await mobile.getByRole('button',{name:'Add to my list',exact:true}).tap();
+ await mobile.getByRole('button',{name:'My list 1',exact:true}).tap();
+ await mobile.screenshot({path:'/tmp/qa-mobile-list.png',scale:'css'});
+ console.log('PASS mobile long-color selection and list');
+ await mobileContext.close();
+ // Real elapsed-time test with an open dialog and existing visitor state.
+ await button('Dry flies').click();
+ await button('Add Chimera to my list').click(); await button('Add to my list').click();
+ await button('My list 1').click();
+ console.log('Waiting for real 90-second reset with dialog open');
+ await button('Explore the Fly Field Guide').waitFor({timeout:100000});
+ await button('Explore the Fly Field Guide').click();
+ assert.equal(await button('All flies').getAttribute('aria-pressed'),'true');
+ await button('My list 0').click(); await button('Continue exploring').click();
+ console.log('PASS idle closes dialog, clears list and filters');
+ assert.deepEqual(errors,[]);
+ } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});

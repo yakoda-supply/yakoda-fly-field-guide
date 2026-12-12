@@ -1,4 +1,12 @@
+import Header from './components/Header.jsx';
+import FlyOverlay from './components/FlyOverlay.jsx';
+import FlyCarousel from './components/FlyCarousel.jsx';
+import FlyCardCopy from './components/FlyCardCopy.jsx';
+import { productName } from './lib/product-name.js';
+import { applicableFilter, matchesFilters, sameFilter, toggleFilter } from './lib/collection-filters.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import ExploreBy from './components/ExploreBy.jsx';
+import FilterPanel from './components/FilterPanel.jsx';
 import FlyDetail from './components/FlyDetail.jsx';
 import AttractMode from './components/AttractMode.jsx';
 import display from './config/display.json';
@@ -10,9 +18,25 @@ const asset = path => `${import.meta.env.BASE_URL}${path}`;
 
 export default function App() {
   const [catalog, setCatalog] = useState(null);
+  const [theme, setTheme] = useState('light');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    return () => { delete document.documentElement.dataset.theme; };
+  }, [theme]);
   const [error, setError] = useState(false);
   const [type, setType] = useState('All flies');
+  const [collectionMode, setCollectionMode] = useState('discovery');
+  const [focusedFly, setFocusedFly] = useState(null);
+  const [tags, setTags] = useState([]);
+  const tag = tags.find(item => item.sourceTag) ?? tags[0];
+  const returnTag = tags.find(item => item.origin);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterTrigger = useRef(null);
+  const focusCollection = useRef(false);
   const [selected, setSelected] = useState(null);
+  const [cardOrigin, setCardOrigin] = useState(null);
+  const [detailSection, setDetailSection] = useState('The pattern');
+  const [detailSnapshot, setDetailSnapshot] = useState(null);
   const lastCard = useRef(null);
   const [entries, setEntries] = useState([]);
   const [adding, setAdding] = useState(null);
@@ -30,20 +54,29 @@ export default function App() {
       })
       .then(data => {
         if (data.schemaVersion !== 1 || !Array.isArray(data.flies)) throw new Error('Invalid catalog');
-        setCatalog(data);
+        setCatalog({ ...data, flies: data.flies.map(fly => ({ ...fly, name: productName(fly.productTitle), pairings: fly.pairings.map(pair => ({ ...pair, name: productName(pair.name) })) })) });
       })
       .catch(error => { if (error.name !== 'AbortError') setError(true); });
     return () => controller.abort();
   }, []);
 
   useEffect(() => {
-    if (!selected && lastCard.current) document.getElementById(lastCard.current)?.focus();
+    if (!selected && focusCollection.current) {
+      collectionHeading.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      focusCollection.current = false;
+    } else if (!selected && lastCard.current) document.getElementById(lastCard.current)?.focus();
   }, [selected]);
 
   const returnToAttract = useCallback(() => {
     lastCard.current = null;
     setSelected(null);
+    setFiltersOpen(false);
     setType('All flies');
+    setCollectionMode('discovery');
+    setFocusedFly(null);
+    setTags([]);
+    setDetailSnapshot(null);
     setEntries([]);
     setAdding(null);
     setListOpen(false);
@@ -76,43 +109,139 @@ export default function App() {
   }, [notice]);
 
   const flies = catalog?.flies ?? [];
-  const visible = flies.filter(fly => type === 'All flies' || fly.type === type);
+  const collectionTitle = ['originals', 'essentials'].includes(tag?.sourceTag)
+    ? `${tags.filter(item => item.sourceTag).map(item => item.value).join(' + ')}: ${{ 'All flies': 'All Flies', 'Dry flies': 'Dry Flies' }[type] ?? type}`
+    : null;
+  const visible = flies.filter(fly => matchesFilters(fly, type, tags));
+  function chooseType(value) {
+    setType(value);
+    setTags(current => current.filter(filter => applicableFilter(value, filter)));
+  }
+  function browseTag(label, value, snapshot, sourceTag) {
+    if (label === 'Fly type') {
+      chooseType(value);
+    } else {
+      setTags(current => {
+        const next = { label, value, origin: selected, snapshot, sourceTag };
+        if (!applicableFilter(type, next)) return current;
+        return [...current.filter(item => !sameFilter(item, next) && (!next.sourceTag || !item.sourceTag)), next];
+      });
+    }
+    setCollectionMode('grid');
+    lastCard.current = null;
+    focusCollection.current = true;
+    setSelected(null);
+  }
   function requestAdd(fly, options = {}) { setAdding({ fly, options }); }
   function save(fly, options) {
     setEntries(current => addToList(current, fly, options));
     setNotice(`${fly.name} is in your list.`);
     setAdding(null);
   }
-  function open(fly) { lastCard.current = fly.id; setSelected(fly); }
+  function open(fly) { setFocusedFly(fly.id); setCardOrigin(selected ? null : document.getElementById(fly.id)?.getBoundingClientRect()); lastCard.current = fly.id; setDetailSection('The pattern'); setDetailSnapshot(null); setSelected(fly); }
+  function clearTag() {
+    const origin = returnTag?.origin;
+    setTags([]);
+    if (origin) {
+      lastCard.current = origin.id;
+      setDetailSection(returnTag.snapshot?.section ?? 'Field notes');
+      setDetailSnapshot(returnTag.snapshot);
+      setCardOrigin(null);
+      setSelected(origin);
+    } else {
+      collectionHeading.current?.focus({ preventScroll: true });
+    }
+  }
 
-  if (attract && flies.length > 0) return <AttractMode flies={flies} duration={display.slideDurationMs} onExplore={() => setAttract(false)} />;
+  const activeFilterCount = tags.length;
+  function choosePanelTag(next) {
+    if (!applicableFilter(type, next)) return;
+    setTags(current => toggleFilter(current, next));
+    lastCard.current = null;
+  }
+  function clearFilters() {
+    setTags([]);
+    lastCard.current = null;
+  }
+
+  const header = <Header theme={theme} onTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} onHome={returnToAttract} count={entries.length} onList={() => { setAttract(false); setListOpen(true); }} />;
+  if (attract && flies.length > 0) return <AttractMode header={header} flies={flies} duration={display.slideDurationMs} onExplore={fly => {
+    setFocusedFly(fly.id);
+    setCollectionMode('discovery');
+    setType('All flies');
+    setTags([]);
+    lastCard.current = null;
+    setAttract(false);
+  }} />;
 
   return (
-    <main className={selected ? 'detail-view' : 'collection-view'}>
-      <header className="masthead"><button className="brand brand-home" onClick={returnToAttract} aria-label="Yakoda Fly Field Guide — return to attract screen">Yakoda <span>Fly Field Guide</span></button><button className="my-list-link" onClick={() => setListOpen(true)}>My list <span>{entries.length}</span></button></header>
-      {selected ? (
-        <FlyDetail key={selected.id} fly={selected} flies={flies} onBack={() => setSelected(null)} onRelated={setSelected} onAdd={requestAdd} />
-      ) : (
-        <>
-          <h1 className="sr-only" ref={collectionHeading} tabIndex={-1}>The fly collection</h1>
+    <main className={`collection-view${collectionMode === 'discovery' ? ' focused-collection' : ''}`}>
+      {header}
+      <div inert={selected ? true : undefined} aria-hidden={selected ? true : undefined}>
+          <div className="collection-intro">
+            <div>
+              <h1 ref={collectionHeading} tabIndex={-1}>{collectionTitle ?? (tag ? tag.value : 'Find your next fly.')}</h1>
+            </div>
+            <div className="collection-modes" role="group" aria-label="Collection view">
+              <button className="collection-mode" aria-pressed={collectionMode === 'grid'} onClick={() => { setFiltersOpen(false); setCollectionMode('grid'); }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx=".5" /><rect x="10" y="1" width="5" height="5" rx=".5" /><rect x="1" y="10" width="5" height="5" rx=".5" /><rect x="10" y="10" width="5" height="5" rx=".5" /></svg>Grid view
+              </button>
+              <button className="collection-mode" aria-pressed={collectionMode === 'discovery'} onClick={() => setCollectionMode('discovery')}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z" /><circle cx="8" cy="8" r="2" /></svg>Focused view
+              </button>
+            </div>
+          </div>
           <div className="collection-tools">
             <div className="filters" role="group" aria-label="Filter by fly type">
-              {['All flies', ...new Set(flies.map(fly => fly.type))].map(label => <button key={label} aria-pressed={type === label} onClick={() => setType(label)}>{label}</button>)}
+              {['All flies', ...new Set(flies.map(fly => fly.type))].map(label => <button key={label} aria-pressed={type === label} onClick={() => chooseType(label)}>{label}</button>)}
             </div>
-            <p className="muted" role="status">{error ? 'The local catalog could not be loaded. Please reload to try again.' : !catalog ? 'Loading the field guide…' : `${visible.length} ${visible.length === 1 ? 'pattern' : 'patterns'}`}</p>
+            <div className="collection-toolbar-end">
+          <div className="collection-browse-tools">
+          <div className="collection-families" role="group" aria-label="Filter by collection">
+            {['Originals', 'Essentials'].map(label => <button key={label} aria-pressed={tags.some(item => item.sourceTag === label.toLowerCase())} onClick={() => {
+              choosePanelTag({label: 'Collection', value: label, sourceTag: label.toLowerCase()});
+              lastCard.current = null;
+            }}>{label}</button>)}
           </div>
-          <ul className="collection">
+          <ExploreBy flies={flies} type={type} tags={tags} onChoose={(label, value) => {
+            choosePanelTag({ label, value });
+            lastCard.current = null;
+          }} />
+          </div>
+
+            <button ref={filterTrigger} className="filter-trigger" aria-haspopup="dialog" aria-controls="collection-filter-panel" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(true)}>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M2 5h14M2 13h14" /><circle cx="6" cy="5" r="2" fill="var(--color-background)" /><circle cx="12" cy="13" r="2" fill="var(--color-background)" /></svg>
+              Filters{activeFilterCount > 0 && <span className="filter-count">{activeFilterCount}</span>}
+            </button>
+            <p className={`muted${catalog && !error ? ' pattern-count' : ''}`} role="status">{error ? 'The local catalog could not be loaded. Please reload to try again.' : !catalog ? 'Loading the field guide…' : `${visible.length} ${visible.length === 1 ? 'pattern' : 'patterns'}`}</p>
+            </div>
+          </div>
+                    {activeFilterCount > 0 && <div className="focused-active-filters" aria-label="Active filters">
+            {returnTag?.origin && <button className="filter-clear filter-return" onClick={clearTag}>← Return to {returnTag.origin.name}</button>}
+            {tags.map(item => <button key={`${item.label}:${item.value}`} className="active-filter-chip" aria-label={`Remove ${item.label} filter: ${item.value}`} onClick={() => choosePanelTag(item)}>{item.value}<span aria-hidden="true">✕</span></button>)}
+            <button className="filter-clear" onClick={clearFilters}>Clear all</button>
+          </div>}
+          {visible.length > 0 && (collectionMode === 'discovery' ? <FlyCarousel flies={visible} activeId={focusedFly} onFocusFly={setFocusedFly} onOpen={open} onAdd={requestAdd} /> : <ul className={`collection${tag ? ' collection-filtered' : ''}`}>
             {visible.map(fly => <li key={fly.id} className="collection-item">
               <button id={fly.id} className="fly-card" onClick={() => open(fly)} aria-label={`Explore ${fly.name}`}>
                 <img src={asset(fly.image.path)} alt="" width={fly.image.width} height={fly.image.height} />
-                <span className="card-copy"><span className="fly-name">{fly.name}</span><span className="card-arrow" aria-hidden="true">↗</span></span>
+                <FlyCardCopy fly={fly} />
               </button>
-              <button className="tile-add" onClick={() => requestAdd(fly)} aria-label={`Add ${fly.name} to my list`}>+ My list</button>
+              <button className="tile-add" onClick={() => requestAdd(fly)} aria-label={`Add ${fly.name} to my list`}>+ Add to my list</button>
             </li>)}
-          </ul>
-          {catalog && !error && visible.length === 0 && <p>No flies in this collection yet.</p>}
-        </>
-      )}
+          </ul>)}
+          {catalog && !error && visible.length === 0 && <section className="collection-empty" aria-label="No matching patterns">
+            <div className="collection-empty-panel">
+              <p className="empty-title" role="status">No patterns in this mix.</p>
+              <p>Try another filter, or clear your selections to keep exploring.</p>
+              <button className="filter-clear" onClick={clearFilters}>Clear filters</button>
+            </div>
+          </section>}
+      </div>
+      {filtersOpen && <FilterPanel flies={flies} type={type} tags={tags} count={visible.length} anchor={filterTrigger} onChoose={choosePanelTag} onClear={clearFilters} onClose={() => setFiltersOpen(false)} />}
+      {selected && <FlyOverlay key={selected.id} header={header} name={selected.name} origin={cardOrigin} onClose={() => setSelected(null)}>
+        {close => <FlyDetail fly={selected} flies={flies} backLabel={`Back to ${collectionTitle ?? ([tag?.value, type !== 'All flies' ? type : null].filter(Boolean).join(' / ') || 'All flies')} collection`} onBack={close} initialSection={detailSection} snapshot={detailSnapshot} onRelated={open} onAdd={requestAdd} onTag={browseTag} />}
+      </FlyOverlay>}
       <p className="list-notice" role="status">{notice}</p>
       {adding && <AddFlyDialog fly={adding.fly} initialOptions={adding.options} onClose={() => setAdding(null)} onAdd={save} />}
       {listOpen && <MyListDialog idleSeconds={display.inactivityTimeoutMs / 1000} entries={entries} onRemove={key => setEntries(current => current.filter(entry => entry.key !== key))} onClose={() => setListOpen(false)} />}

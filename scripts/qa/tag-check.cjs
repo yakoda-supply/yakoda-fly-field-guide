@@ -1,0 +1,22 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {flies}=require('../../public/content/catalog.json');
+(async()=>{const browser=await chromium.launch();try{
+ const page=await browser.newPage({viewport:{width:1253,height:739}});
+ const b=name=>page.getByRole('button',{name,exact:true});
+ await page.goto('http://127.0.0.1:4173/');await b('Explore the Fly Field Guide').click();
+ await b('Dry flies').click();await b('Explore Chimera').click();await b('Field notes').click();
+ await b('Show flies with Insect Imitation: Caddis').focus();await page.keyboard.press('Enter');
+ const expected=flies.filter(f=>f.attributes['Insect Imitation']?.includes('Caddis')).map(f=>f.productTitle.replace(/^Yakoda /,'').replace(/ \(3-Pack\)$/,'')).sort();
+ assert.deepEqual((await page.locator('.fly-name').allTextContents()).sort(),expected);
+ assert.equal(await b('All flies').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('h1').evaluate(el=>el===document.activeElement),true);
+ await page.screenshot({path:'/tmp/yakoda-tag-collection.png'});
+ await b('Explore Chimera').click();await b('← Back to collection').click();assert.equal(await b('Return to Chimera').count(),1);
+ await b('Nymphs').click();assert.deepEqual((await page.locator('.fly-name').allTextContents()).sort(),flies.filter(f=>f.type==='Nymphs'&&f.attributes['Insect Imitation']?.includes('Caddis')).map(f=>f.productTitle.replace(/^Yakoda /,'').replace(/ \(3-Pack\)$/,'')).sort());
+ await b('Return to Chimera').click();assert.equal(await page.locator('h1').innerText(),'Chimera');assert.equal(await b('Field notes').getAttribute('aria-pressed'),'true');await b('← Back to collection').click();assert.equal(await page.locator('.fly-card').count(),flies.length);
+ await b('All flies').click();await b('Explore Chimera').click();await b('Field notes').click();await b('Show flies with Type of Water: Rivers').click();
+ assert.equal(await page.locator('.fly-card').count(),flies.filter(f=>f.attributes['Type of Water']?.includes('Rivers')).length);
+ await b('Yakoda Fly Field Guide — return to attract screen').click();await b('Explore the Fly Field Guide').click();assert.equal(await b('Return to Chimera').count(),0);assert.equal(await page.locator('.fly-card').count(),flies.length);
+ console.log('PASS exact tag matches, cross-type navigation, combined type filtering, back navigation, clear, keyboard focus and reset');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
