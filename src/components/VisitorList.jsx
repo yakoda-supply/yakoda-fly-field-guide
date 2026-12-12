@@ -54,7 +54,7 @@ export function MyListDialog({ entries, onRemove, onClose, idleSeconds, flies = 
     {phone && entries.length > 0 && <div className="phone-list-actions"><a className="phone-open-list" href={listLink(entries, display.shareBaseUrl)} target="_blank" rel="noopener noreferrer">Open list ↗</a><button className="phone-share-list" onClick={shareList}>Share list</button>{shareNotice && <p role="status">{shareNotice}</p>}</div>}
     {!phone && entries.length > 0 && <button className="list-share-toggle" aria-expanded={sharing} onClick={() => setSharing(!sharing)}>{sharing ? 'Hide QR code' : 'Take my list · QR code'}</button>}
     {sharing && entries.length > 0 && <ListQr entries={entries} />}
-    {entries.length === 0 ? <p>No flies saved yet. Use “+ Add to my list” while exploring.</p> : <ul className="saved-flies">{entries.map(entry => <li key={entry.key}>
+    {entries.length === 0 ? <p className="list-empty-message">You haven't saved any flies to your list yet. Use '+ Add to my list' while browsing to build your list.</p> : <ul className="saved-flies">{entries.map(entry => <li key={entry.key}>
       {entry.image && <img src={`${import.meta.env.BASE_URL}${entry.image.path}`} alt="" />}
       <div><h3>{entry.name}</h3><p>{Object.entries(entry.options).map(([label,value]) => `${label}: ${value.replace(/\s*\(3-pack\)/i, '')}`).join(' · ') || 'Fly only · no variant preference'}</p>
       <div className="saved-fly-actions">

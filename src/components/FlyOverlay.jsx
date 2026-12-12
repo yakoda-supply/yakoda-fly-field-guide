@@ -16,12 +16,18 @@ export default function FlyOverlay({ children, header, origin, name, onClose }) 
     const element = dialog.current;
     const previousOverflow = document.body.style.overflow;
     element.showModal();
+    const masthead = panel.current.querySelector('.masthead');
+    const updateHeaderHeight = () => panel.current?.style.setProperty('--detail-header-height', `${masthead.offsetHeight}px`);
+    const headerObserver = new ResizeObserver(updateHeaderHeight);
+    headerObserver.observe(masthead);
+    updateHeaderHeight();
     document.body.style.overflow = 'hidden';
     if (!reducedMotion()) panel.current.animate([
       { transform: collapsedTransform(), opacity: .4 },
       { transform: 'none', opacity: 1 },
     ], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
     return () => {
+      headerObserver.disconnect();
       element.close();
       document.body.style.overflow = previousOverflow;
     };

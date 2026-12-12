@@ -18,6 +18,7 @@ export default function AttractMode({ flies, duration, onExplore, header, offlin
     <div className="attract-stage">
     <div className="attract-photography" aria-hidden="true">
       {flies.map((fly, index) => <img key={fly.id} className={index === slide ? 'is-current' : ''} src={`${import.meta.env.BASE_URL}${fly.image.path}`} alt="" />)}
+      <span className="attract-product-name">{flies[slide]?.name}</span>
     </div>
     <button ref={explore} className="attract-explore" onClick={() => onExplore(flies[slide])} aria-label="Explore the Fly Field Guide">
       <span className="attract-title">Fly<br />Field Guide</span>
