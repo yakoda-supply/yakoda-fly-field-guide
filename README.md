@@ -76,3 +76,13 @@ Browser scripts expect preview on port 4173. Install Chromium once with `npx pla
 - `npm test` includes service-worker lifecycle checks: network-free serving, failed/mismatched update protection, idle-only activation, multi-client safety, old-edition cleanup, and cache repair.
 - After `npm run build`, `npm run test:pwa` uses an isolated local server and disposable Playwright profile to check offline reopening, color photography, failed/successful updates, and responsive installation guidance. Requires Chromium and permission to launch a test browser. It never modifies the deployed site or installed browser data.
 - Manual check: open the production preview, wait for Offline ready, stop the preview server, reload, and browse product/color views. Reconnect before testing an update.
+
+## My List handoff
+
+The kiosk list remains temporary. QR handoff now encodes product IDs and selected Color/Size values in the fragment of a link to `shareBaseUrl` in `src/config/display.json`. No list database, account, email, or backend is required. A standalone mobile list resolves trusted catalog names, photographs and product-page URLs; it has no inactivity reset. Visitors keep the URL via browser history, bookmarking or Copy list link. Internet is needed for a first visit unless the app was already saved offline on that device.
+
+Selections in incoming links are bounded and validated. No incoming URL, product title or image source is trusted. Missing catalog products show an unavailable label; stock and exact purchasable variants must be checked on the storefront. QR codes that would be too dense fall back to the existing numbered text codes, preserving all entries. Offline kiosks can generate both formats.
+
+Saved indicators appear on grid/focused cards, detail views and recommendations. They indicate that some selection of the fly is saved; clicking allows another variant. The add dialog disables exact duplicate selections, and My List also offers Add another variant. Product links use the catalog’s verified source URLs.
+
+During local development the QR targets the deployed guide; use Preview mobile list locally until the receiving-page update has been deployed. Change `shareBaseUrl` when adopting a Yakoda subdomain. Previously distributed links keep using their original origin.

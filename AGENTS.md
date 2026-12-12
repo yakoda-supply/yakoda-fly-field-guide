@@ -27,7 +27,7 @@ Project-specific guidance only; follow the user's global development and validat
 
 ## Behavior to preserve
 - Tag filtering matches the exact attribute field/value. Field Notes navigation stores the originating fly, selected color/size and scroll position. “Return to [fly]” clears filters and restores that state. Collection-origin Explore by filters clear in place.
-- My list is an in-memory visitor shortlist. Preserve explicit preferences; auto-select a sole Color or Size option in the add dialog. Keep No preference and Add fly only. Default imagery does not select a color for multi-color products.
+- My list is an in-memory visitor shortlist. Preserve explicit preferences; default the add dialog to the active detail color and first size. No preference and Add fly only were removed at the user’s request. Saved indicators are product-level; exact duplicate selections are disabled while other variants remain available.
 - Deduplicate identical product/preferences, but retain distinct selections. Allow saving unimported pairings without inventing options or photos. Preferences are not validated stock/SKU combinations.
-- QR codes contain plain text generated locally; preserve all entries and preferences, split long lists into numbered parts and provide a text/photo fallback. No hosted recipient page is configured.
+- QR codes normally contain a hosted mobile-list URL with IDs/options encoded in its fragment. Preserve all entries and preferences; dense/long links fall back to numbered plain-text QR codes. SharedList is independent of the kiosk inactivity timer. Only catalog-sourced product URLs are allowed; see src/lib/list-link.js and README.md. shareBaseUrl lives in src/config/display.json.
 - Slideshow and inactivity timings live in `src/config/display.json` (12 seconds / 90 seconds). Reload, inactivity and home reset visitor state. Kiosk startup and recovery remain future deployment work.

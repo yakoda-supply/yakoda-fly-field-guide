@@ -1,10 +1,11 @@
+import SavedFlyButton from './SavedFlyButton.jsx';
 import { useLayoutEffect, useRef, useState } from 'react';
 import FlyCardCopy from './FlyCardCopy.jsx';
 
 const asset = path => `${import.meta.env.BASE_URL}${path}`;
 const motion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
-export default function FlyCarousel({ flies, activeId, onFocusFly, onOpen, onAdd }) {
+export default function FlyCarousel({ flies, activeId, onFocusFly, onOpen, onAdd, isSaved }) {
   const track = useRef(null);
   const frame = useRef(null);
   const currentId = useRef(activeId);
@@ -115,7 +116,7 @@ export default function FlyCarousel({ flies, activeId, onFocusFly, onOpen, onAdd
           <img draggable="false" src={asset(fly.image.path)} alt="" width={fly.image.width} height={fly.image.height} />
           <FlyCardCopy fly={fly} />
         </button>
-        {current && <button className="discovery-add" onClick={() => onAdd(fly)} aria-label={`Add ${fly.name} to my list`}>+ Add to my list</button>}
+        {current && <SavedFlyButton className="discovery-add" fly={fly} saved={isSaved(fly.productId)} onAdd={onAdd} />}
       </li>;
       })}
     </ul>

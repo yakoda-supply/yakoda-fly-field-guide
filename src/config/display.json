@@ -1,4 +1,5 @@
 {
+  "shareBaseUrl": "https://yakoda-fly-field-guide.pages.dev/",
   "slideDurationMs": 12000,
   "inactivityTimeoutMs": 90000
 }

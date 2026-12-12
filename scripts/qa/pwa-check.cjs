@@ -73,7 +73,7 @@ const path = require('node:path');
     edition='next'; broken=false;
     await page.evaluate(async () => { const r=await navigator.serviceWorker.getRegistration(); await r.update(); });
     await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting));
-    assert.ok(await page.getByRole('heading',{name:'Find your next fly.',exact:true}).isVisible());
+    assert.ok(await page.getByRole('heading',{name:'Stock up your box.',exact:true}).isVisible());
     await page.getByRole('button',{name:'Yakoda Fly Field Guide — return to attract screen'}).click();
     await page.waitForFunction(async () => (await caches.keys()).some(key=>key.endsWith('-next')) && !(await navigator.serviceWorker.getRegistration()).waiting);
     await waitReady();
