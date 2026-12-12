@@ -124,7 +124,7 @@ h1:focus { outline: none; }
 .pairing-add { border: 0; font-size: .8rem; padding: .5rem 1rem; }
 .option-choice { border-radius: 999px; padding: .5rem 1rem; }
 .option-choice[aria-pressed="true"] { background: #29312c; border-color: #e6eae5; }
-.list-dialog { color: var(--color-text); background: #101312; border: 1px solid #515653; border-radius: 16px; width: min(680px, calc(100vw - 2rem)); max-height: 85dvh; padding: clamp(1rem, 3vw, 2rem); }
+.list-dialog { --list-dialog-padding: clamp(1rem, 3vw, 2rem); color: var(--color-text); background: #101312; border: 1px solid #515653; border-radius: 16px; width: min(680px, calc(100vw - 2rem)); max-height: 85dvh; padding: var(--list-dialog-padding); }
 .list-dialog::backdrop { background: rgba(0,0,0,.8); }
 .list-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .list-dialog h2 { margin: 0; font-size: 1.5rem; }
@@ -241,11 +241,11 @@ h1:focus { outline: none; }
 .detail-category-links button.eyebrow { font-family: var(--font-mono); font-size: .8rem; color: var(--color-muted); letter-spacing: .06em; }
 .detail-category-links button:hover { color: var(--color-text); }
 .detail-category-links > * + * { position: relative; }
-.detail-category-links > * + *::before { content: ''; position: absolute; left: -.625rem; top: 50%; height: 12px; width: 1px; background: var(--color-divider); transform: translateY(-50%); pointer-events: none; }
+.detail-category-links > * + *::before { content: '/'; position: absolute; left: -.8rem; top: 50%; color: var(--color-muted); transform: translateY(-50%); pointer-events: none; }
 @media (max-width: 520px) {
   .detail-navigation { gap: .5rem; }
   .detail-category-links { gap: 0 .75rem; }
-  .detail-category-links > * + *::before { left: -.375rem; }
+  .detail-category-links > * + *::before { left: -.55rem; }
   .detail-category-links button.eyebrow { font-size: .7rem; }
 }
 
@@ -391,10 +391,7 @@ h1:focus { outline: none; }
 /* Detached, quiet scroll control for overflowing variant choices. */
 .color-choices { scrollbar-width: none; }
 .color-choices::-webkit-scrollbar { display: none; }
-.color-choices.has-more-colors {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
-}
+
 .variant-scroll { display: block; appearance: none; -webkit-appearance: none; width: 100%; min-height: var(--touch-target); margin: 2px 0 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
 .variant-scroll::-webkit-slider-runnable-track { height: 1px; background: var(--color-divider); border-radius: 999px; }
 .variant-scroll::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; height: 1px; width: var(--variant-thumb-width); margin-top: 0; border: 0; border-radius: 999px; background: var(--color-muted); }
@@ -629,4 +626,228 @@ h1:focus { outline: none; }
   .shared-list-items li { grid-template-columns: 96px minmax(0, 1fr); gap: 1rem; }
   .shared-list-items h2 { font-size: 18px; }
   .shared-list-header .eyebrow { font-size: 11px; }
+}
+
+/* Phone refinements use the existing 600px boundary; tablet exhibit stays intact. */
+.detail-back-phone { display: none; }
+.list-item-count { margin-left: auto; color: var(--color-muted); font-size: .8rem; font-weight: 400; }
+.phone-list-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1rem; }
+.phone-list-actions > p { flex-basis: 100%; margin: 0; font-size: .8rem; color: var(--color-muted); }
+.phone-list-actions a { color: var(--color-text); text-underline-offset: .25em; }
+.phone-list-actions > button { border-radius: 8px; font: 12px var(--font-mono); text-transform: uppercase; }
+@media (max-width: 600px) {
+  .collection-intro { gap: .5rem; padding-bottom: .5rem; }
+  .collection-modes { min-height: 40px; }
+  .collection-tools { row-gap: 0; }
+  .fly-overlay { padding: 0; }
+  .fly-overlay-panel { border: 0; border-radius: 0; }
+  .detail-back-full { display: none; }
+  .detail-back-phone { display: inline; }
+  .detail-navigation { padding: .25rem 1.25rem; gap: .5rem; }
+  .detail-navigation > button { flex-shrink: 0; }
+  .detail-category-links { gap: .75rem; flex-wrap: wrap; justify-content: flex-end; }
+  .detail-category-links .eyebrow { font-size: 9px; white-space: nowrap; }
+  .fly-overlay-panel .fly-exhibit { display: flex; flex-direction: column; }
+  .fly-overlay-panel .field-guide { display: contents; }
+  .fly-overlay-panel .field-guide > h1 { order: 0; margin: 1.25rem 1.25rem .25rem; font-size: 1.85rem; }
+  .fly-overlay-panel .detail-add { order: 1; align-self: flex-start; margin: 0 1.25rem .75rem; }
+  .fly-overlay-panel .photo-stage { order: 2; width: 100%; min-width: 0; }
+  .fly-overlay-panel .variant-photo { width: 100%; height: min(85vw, 360px); max-height: none; object-position: center; }
+  .color-overlay { padding: .75rem 1.25rem; }
+  .fly-overlay-panel .guide-controls { order: 3; width: calc(100% - 2.5rem); min-width: 0; margin: .5rem 1.25rem 1rem; }
+  .fly-overlay-panel .guide-content { order: 4; width: 100%; min-width: 0; padding: 0 1.25rem 1.5rem; box-sizing: border-box; overflow-wrap: anywhere; }
+  .saved-flies li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: .5rem .75rem; }
+  .saved-flies img { width: 64px; height: 52px; }
+  .saved-flies li > div { min-width: 0; }
+  .saved-flies li > button { grid-column: 2; justify-self: start; padding-left: 0; }
+}
+
+/* Compact phone masthead and collection intro; labels remain accessible. */
+@media (max-width: 600px) {
+  .masthead { padding-block: .5rem; }
+  .brand-home { font-size: 24px; }
+  .attract-title { font-size: 64px; }
+  .collection-intro { flex-wrap: nowrap; padding-inline: 1rem; gap: .5rem; }
+  .collection-intro > div:first-child { min-width: 0; }
+  .collection-intro h1 { font-size: 24px; }
+  .collection-modes { width: auto; gap: 0; margin-left: auto; }
+  .collection-modes .collection-mode { justify-content: center; width: 48px; min-height: 48px; }
+  .collection-mode-label { display: none; }
+}
+
+.filter-section { margin-bottom: 1rem; }
+.filter-section:last-child { margin-bottom: 0; }
+.filter-section summary { cursor: pointer; color: var(--color-muted); font-size: .8rem; min-height: 48px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.filter-section summary::-webkit-details-marker { display: none; }
+.filter-section summary::after { content: '+'; font: 16px var(--font-mono); }
+.filter-section[open] summary::after { content: '−'; }
+@media (max-width: 600px) {
+  .collection-intro { padding-top: .5rem; padding-bottom: 0; }
+  .filter-panel { inset: 12px 12px auto; width: calc(100% - 24px); max-height: calc(100dvh - 24px); border-radius: 16px; }
+  .filter-panel-body { padding-block: .25rem; }
+  .filter-section { margin-bottom: 0; border-bottom: 1px solid var(--color-divider); }
+  .filter-section:last-child { border-bottom: 0; }
+  .filter-section fieldset { padding-bottom: .75rem; }
+  .collection { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-inline: 1rem; }
+  .collection .fly-card > img { height: auto; aspect-ratio: 1; object-fit: contain; }
+  .collection .discovery-copy { min-height: 108px; padding: .625rem; }
+  .collection .discovery-title { font-size: 15px; line-height: 1.15; margin-block: .4rem .65rem; }
+  .collection .discovery-copy .eyebrow { font-size: 8px; letter-spacing: 0; }
+  .collection .discovery-invitation { font-size: 10px; gap: .25rem; }
+  .collection .discovery-add { font-size: 10px; right: .5rem; top: .25rem; }
+  .discovery-card .discovery-copy { min-height: 0; padding: .875rem 1rem 1rem; }
+}
+
+@media (max-width: 600px) {
+  .collection-toolbar-end { box-sizing: border-box; max-width: 100%; padding-right: .75rem; }
+}
+
+@media (max-width: 600px) {
+  .saved-flies li { display: flex; flex-direction: column; align-items: stretch; gap: .75rem; padding-top: 0; padding-bottom: 1rem; }
+  .saved-flies li + li { margin-top: 1rem; }
+  .saved-flies li > img {
+    width: calc(100% + 2 * var(--list-dialog-padding)); height: 140px;
+    margin-inline: calc(-1 * var(--list-dialog-padding));
+    padding: 12px; box-sizing: border-box; object-fit: contain;
+    background: #000; border-radius: 0;
+  }
+  .saved-flies li > div { flex: none; }
+  .saved-flies li > button { align-self: flex-start; }
+}
+
+/* Individual phone shortlist cards keep longer lists easy to scan. */
+@media (max-width: 600px) {
+  .saved-flies { display: grid; gap: .75rem; }
+  .saved-flies li,
+  .saved-flies li:last-child {
+    margin: 0; padding: 0 0 .5rem; gap: .5rem;
+    border: 1px solid var(--color-divider); border-radius: 10px;
+    overflow: hidden;
+  }
+  .saved-flies li + li { margin-top: 0; }
+  .saved-flies li > img {
+    width: 100%; height: 112px; margin: 0; padding: 8px;
+  }
+  .saved-flies li > div { padding: .25rem .75rem 0; }
+  .saved-flies li > button { margin-left: .75rem; min-height: 40px; padding-block: .25rem; }
+  .saved-flies .saved-fly-actions { gap: .25rem .75rem; margin-top: .5rem; }
+  .saved-flies .saved-fly-actions > button { min-height: 40px; padding-block: .25rem; }
+}
+
+.phone-list-actions .phone-open-list {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .5rem 1rem; box-sizing: border-box;
+  border: 1px solid var(--color-divider); border-radius: 8px;
+  font: 12px var(--font-mono); text-transform: uppercase; text-decoration: none;
+}
+.phone-list-actions .phone-share-list {
+  border: 0; border-radius: 0; padding: .5rem 0;
+  font: 12px var(--font-body); text-transform: none; color: var(--color-text);
+  text-decoration: underline; text-underline-offset: 4px;
+}
+@media (max-width: 600px) {
+  .saved-flies .saved-fly-actions { flex-direction: column; align-items: flex-start; gap: 0; }
+  .collection .tile-add {
+    top: .25rem; right: .5rem; padding-block: .25rem 0;
+    min-height: 48px; display: flex; align-items: flex-start;
+    font-size: 10px;
+  }
+}
+
+/* Keep the shortlist heading/count together and reserve a quiet close corner. */
+.list-dialog:has(.list-item-count) > header {
+  position: relative; justify-content: flex-start; align-items: baseline;
+  gap: .625rem; padding-right: 32px;
+}
+.list-dialog:has(.list-item-count) > header h2 { text-transform: none; font-weight: 800; letter-spacing: -.04em; }
+.list-dialog .list-item-count { margin-left: 0; font-size: 10px; text-transform: uppercase; white-space: nowrap; }
+.list-dialog > header > button {
+  color: color-mix(in srgb, var(--color-muted) 70%, var(--color-background));
+}
+.list-dialog:has(.list-item-count) > header > button {
+  position: absolute;
+  top: calc(8px - var(--list-dialog-padding));
+  right: calc(8px - var(--list-dialog-padding));
+  width: 48px; min-height: 48px; padding: .5rem;
+}
+@media (max-width: 600px) {
+  .fly-carousel { --discovery-card-width: 76vw; gap: 6px; }
+  .discovery-card:not(.is-current) {
+    transform: perspective(1400px) translateY(6px) scale(.96) rotateY(var(--card-turn, 0deg));
+  }
+}
+
+@media (max-width: 600px) {
+  /* Grow the photo with available phone height, preserving the caption and controls. */
+  .focused-collection .discovery-card .fly-card img {
+    height: clamp(220px, calc(100dvh - 450px), 480px);
+    aspect-ratio: auto; object-fit: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .masthead .header-actions { align-self: end; align-items: baseline; }
+  .masthead .my-list-link {
+    display: inline-flex; align-items: baseline; justify-content: center; line-height: 1.25;
+    padding-block: 0 .5rem; min-height: 48px; padding-top: 22px; box-sizing: border-box;
+  }
+  .masthead .theme-toggle {
+    align-self: end; align-items: flex-end; min-height: 48px;
+    padding-top: 0; padding-bottom: .625rem;
+  }
+}
+
+.saved-flies .saved-fly-actions > button {
+  display: inline-flex; align-items: center; gap: .4rem;
+  min-height: 48px; color: var(--color-text); padding: .5rem 0;
+  font-size: 13px; text-decoration: none;
+}
+.saved-fly-actions > button > span { font-size: 18px; text-decoration: none; }
+.saved-flies .saved-product-link {
+  display: inline-flex; justify-content: center; align-items: center;
+  min-height: 48px; padding: .5rem 1rem; box-sizing: border-box;
+  border: 1px solid var(--color-divider); border-radius: 8px;
+  font: 12px var(--font-mono); text-transform: uppercase; text-decoration: none;
+}
+@media (max-width: 600px) {
+  .saved-flies .saved-product-link { width: 100%; margin-block: .5rem .25rem; }
+}
+
+@media (max-width: 600px) {
+  .collection-tools > .filters {
+    width: 100%; justify-content: space-between; gap: .25rem; flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .saved-flies .saved-fly-actions > :is(.saved-add-variant, .saved-remove) {
+    min-height: 44px; padding-block: .25rem; margin-block: 0;
+  }
+}
+
+/* Focused phone browsing fills the visible screen; the photograph takes remaining space. */
+@media (max-width: 600px) {
+  .focused-collection { height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  .focused-collection > .masthead { flex: 0 0 auto; }
+  .focused-collection > div { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .focused-collection .collection-intro,
+  .focused-collection .collection-tools { flex: 0 0 auto; }
+  .focused-collection .focused-active-filters {
+    flex: 0 0 auto; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    padding-bottom: .25rem; max-height: 52px;
+  }
+  .focused-collection .focused-active-filters > * { flex-shrink: 0; }
+  .focused-collection .fly-discovery {
+    flex: 1; min-height: 0; display: flex; flex-direction: column;
+    padding: .25rem 0 max(.5rem, env(safe-area-inset-bottom));
+  }
+  .focused-collection .fly-carousel { flex: 1; min-height: 0; padding-block: clamp(20px, 3dvh, 32px); box-sizing: border-box; }
+  .focused-collection .discovery-card { height: 100%; }
+  .focused-collection .discovery-card .fly-card { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; }
+  .focused-collection .discovery-card .fly-card img { flex: 1; min-height: 0; height: 0; width: 100%; object-fit: contain; }
+  .focused-collection .discovery-copy { flex: 0 0 auto; min-height: 0; }
+  .focused-collection .discovery-title { font-size: clamp(1.125rem, 5vw, 1.5rem); }
+  .focused-collection .discovery-navigation { flex: 0 0 auto; margin-top: .25rem; }
+  .focused-collection .discovery-navigation p { margin-block: .25rem; }
+  .focused-collection .discovery-hint { flex: 0 0 auto; margin: .25rem 0 0; }
 }

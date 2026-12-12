@@ -1,4 +1,5 @@
 import SavedFlyButton from './components/SavedFlyButton.jsx';
+import { usePhoneView } from './lib/use-phone-view.js';
 import OfflineStatus from './components/OfflineStatus.jsx';
 import { setOfflineIdle } from './lib/offline.js';
 import Header from './components/Header.jsx';
@@ -20,6 +21,7 @@ import { createInactivityTimer } from './lib/inactivity.js';
 const asset = path => `${import.meta.env.BASE_URL}${path}`;
 
 export default function App() {
+  const phoneView = usePhoneView();
   const [catalog, setCatalog] = useState(null);
   const [theme, setTheme] = useState('light');
   useEffect(() => {
@@ -90,7 +92,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (attract) return;
+    if (attract || phoneView) return;
     const timer = createInactivityTimer(returnToAttract, display.inactivityTimeoutMs);
     const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'];
     events.forEach(event => window.addEventListener(event, timer.reset, { passive: true, capture: true }));
@@ -100,7 +102,7 @@ export default function App() {
       events.forEach(event => window.removeEventListener(event, timer.reset, true));
       document.removeEventListener('visibilitychange', timer.check);
     };
-  }, [attract, returnToAttract]);
+  }, [attract, phoneView, returnToAttract]);
 
   useEffect(() => {
     if (!attract) collectionHeading.current?.focus({ preventScroll: true });
@@ -188,11 +190,11 @@ export default function App() {
               <h1 ref={collectionHeading} tabIndex={-1}>{collectionTitle ?? (tag ? tag.value : 'Stock up your box.')}</h1>
             </div>
             <div className="collection-modes" role="group" aria-label="Collection view">
-              <button className="collection-mode" aria-pressed={collectionMode === 'grid'} onClick={() => { setFiltersOpen(false); setCollectionMode('grid'); }}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx=".5" /><rect x="10" y="1" width="5" height="5" rx=".5" /><rect x="1" y="10" width="5" height="5" rx=".5" /><rect x="10" y="10" width="5" height="5" rx=".5" /></svg>Grid view
+              <button className="collection-mode" aria-label="Grid view" aria-pressed={collectionMode === 'grid'} onClick={() => { setFiltersOpen(false); setCollectionMode('grid'); }}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><rect x="1" y="1" width="5" height="5" rx=".5" /><rect x="10" y="1" width="5" height="5" rx=".5" /><rect x="1" y="10" width="5" height="5" rx=".5" /><rect x="10" y="10" width="5" height="5" rx=".5" /></svg><span className="collection-mode-label">Grid view</span>
               </button>
-              <button className="collection-mode" aria-pressed={collectionMode === 'discovery'} onClick={() => setCollectionMode('discovery')}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z" /><circle cx="8" cy="8" r="2" /></svg>Focused view
+              <button className="collection-mode" aria-label="Focused view" aria-pressed={collectionMode === 'discovery'} onClick={() => setCollectionMode('discovery')}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5Z" /><circle cx="8" cy="8" r="2" /></svg><span className="collection-mode-label">Focused view</span>
               </button>
             </div>
           </div>

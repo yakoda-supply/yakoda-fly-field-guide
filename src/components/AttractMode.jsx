@@ -3,16 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 
 export default function AttractMode({ flies, duration, onExplore, header, offline }) {
   const [slide, setSlide] = useState(0);
-  const [paused, setPaused] = useState(false);
   const explore = useRef(null);
   useEffect(() => { explore.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
-    if (paused || flies.length < 2) return;
+    if (flies.length < 2) return;
     const timer = setInterval(() => {
       if (!document.hidden) setSlide(index => (index + 1) % flies.length);
     }, duration);
     return () => clearInterval(timer);
-  }, [duration, flies.length, paused]);
+  }, [duration, flies.length]);
 
   return <main className="attract" aria-label="Yakoda Fly Field Guide slideshow">
     {header}
@@ -25,7 +24,6 @@ export default function AttractMode({ flies, duration, onExplore, header, offlin
       <span className="attract-prompt">Tap to explore <ArrowUpRight /></span>
     </button>
     {offline}
-    {flies.length > 1 && <button className="attract-pause" aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => setPaused(value => !value)}>{paused ? 'Play' : 'Pause'}</button>}
     </div>
   </main>;
 }

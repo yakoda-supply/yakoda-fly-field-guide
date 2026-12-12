@@ -137,7 +137,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
   return (
     <>
       <nav className="detail-navigation" aria-label="Collection navigation">
-        <button onClick={onBack}>← {backLabel}</button>
+        <button onClick={onBack}><span className="detail-back-full">← {backLabel}</span><span className="detail-back-phone">← All flies</span></button>
         <div className="detail-category-links">
           {collectionLabels(fly).map(tag => <button key={tag} className="eyebrow" onClick={() => browseSourceTag('Collection', tag === 'originals' ? 'Originals' : 'Essentials', tag)}>{tag}</button>)}
           {flyTypeTag(fly.type) ? <button className="eyebrow" onClick={() => browseSourceTag('Fly type', fly.type, flyTypeTag(fly.type))}>{fly.type}</button> : <span className="eyebrow">{fly.type}</span>}
@@ -153,7 +153,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
           </div>
             {colors.length > 0 && <div className="color-overlay">
               <p className="color-label" aria-live="polite">Color <span className="sr-only">{activeColor?.name}</span></p>
-              <div ref={colorChoices} className={`color-choices${colorScroll.overflow && colorScroll.progress < 99.5 ? ' has-more-colors' : ''}`} role="group" aria-label="Choose fly color" onScroll={updateColorScroll}>
+              <div ref={colorChoices} className="color-choices" role="group" aria-label="Choose fly color" onScroll={updateColorScroll}>
                 {colors.map(color => <button key={color.name} aria-label={color.name} aria-pressed={colorName === color.name} onClick={() => chooseColor(color.name)} title={color.name}>
                   <img src={asset(color.image.path)} alt="" width="64" height="48" />
                   <span>{color.name}</span>
