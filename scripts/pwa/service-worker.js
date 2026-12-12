@@ -4,6 +4,14 @@ const prefix = 'yakoda-guide-';
 const cacheName = prefix + version;
 const scoped = path => new URL(path, self.registration.scope).href;
 const expected = new Set(assets.map(asset => scoped(asset.url)));
+// Cloudflare redirects /index.html to /. Safari rejects a redirected Response
+// returned by a service worker for a navigation. Keep verified bytes/headers,
+// but strip the network redirect metadata before storing or serving them.
+function navigationSafe(response) {
+  return response.redirected ? new Response(response.body, {
+    status: response.status, statusText: response.statusText, headers: response.headers,
+  }) : response;
+}
 async function broadcast(message) {
   const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
   clients.forEach(client => client.postMessage(message));
@@ -24,7 +32,7 @@ async function downloadEdition({ repair = false } = {}) {
         const bytes = await response.clone().arrayBuffer();
         const digest = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(byte => byte.toString(16).padStart(2, '0')).join('');
         if (digest !== asset.hash) throw new Error('Edition mismatch');
-        await cache.put(scoped(asset.url), response);
+        await cache.put(scoped(asset.url), navigationSafe(response));
         done++;
       }));
       const failed = results.find(result => result.status === 'rejected');
@@ -38,7 +46,18 @@ async function downloadEdition({ repair = false } = {}) {
     throw error;
   }
 }
-self.addEventListener('install', event => event.waitUntil(downloadEdition()));
+self.addEventListener('install', event => event.waitUntil((async () => {
+  let needsRecovery = false;
+  for (const name of await caches.keys()) {
+    if (!name.startsWith(prefix) || name === cacheName) continue;
+    const old = await caches.open(name);
+    if ((await old.match(scoped('index.html')))?.redirected) needsRecovery = true;
+  }
+  await downloadEdition();
+  // A broken cached navigation cannot load the UI that normally approves an
+  // idle update. Recover that legacy edition once a complete replacement exists.
+  if (needsRecovery) await self.skipWaiting();
+})()));
 let repairing;
 self.addEventListener('activate', event => event.waitUntil((async () => {
   await self.clients.claim();
@@ -67,8 +86,8 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(target);
-    if (cached) return cached;
+    if (cached) return navigationSafe(cached);
     // Cache eviction is possible; do not silently save unverified replacement files.
-    return fetch(event.request);
+    return navigationSafe(await fetch(event.request));
   })());
 });
