@@ -1,7 +1,7 @@
 import ArrowUpRight from './ArrowUpRight.jsx';
 import { useEffect, useRef, useState } from 'react';
 
-export default function AttractMode({ flies, duration, onExplore, header }) {
+export default function AttractMode({ flies, duration, onExplore, header, offline }) {
   const [slide, setSlide] = useState(0);
   const [paused, setPaused] = useState(false);
   const explore = useRef(null);
@@ -24,6 +24,7 @@ export default function AttractMode({ flies, duration, onExplore, header }) {
       <span className="attract-title">Fly<br />Field Guide</span>
       <span className="attract-prompt">Tap to explore <ArrowUpRight /></span>
     </button>
+    {offline}
     {flies.length > 1 && <button className="attract-pause" aria-label={paused ? 'Resume slideshow' : 'Pause slideshow'} onClick={() => setPaused(value => !value)}>{paused ? 'Play' : 'Pause'}</button>}
     </div>
   </main>;

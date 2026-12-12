@@ -1,3 +1,5 @@
+import OfflineStatus from './components/OfflineStatus.jsx';
+import { setOfflineIdle } from './lib/offline.js';
 import Header from './components/Header.jsx';
 import FlyOverlay from './components/FlyOverlay.jsx';
 import FlyCarousel from './components/FlyCarousel.jsx';
@@ -44,6 +46,7 @@ export default function App() {
   const [notice, setNotice] = useState('');
   const [attract, setAttract] = useState(true);
   const collectionHeading = useRef(null);
+  useEffect(() => { setOfflineIdle(attract && !selected && !adding && !listOpen); }, [attract, selected, adding, listOpen]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -165,7 +168,7 @@ export default function App() {
   }
 
   const header = <Header theme={theme} onTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} onHome={returnToAttract} count={entries.length} onList={() => { setAttract(false); setListOpen(true); }} />;
-  if (attract && flies.length > 0) return <AttractMode header={header} flies={flies} duration={display.slideDurationMs} onExplore={fly => {
+  if (attract && flies.length > 0) return <AttractMode offline={<OfflineStatus />} header={header} flies={flies} duration={display.slideDurationMs} onExplore={fly => {
     setFocusedFly(fly.id);
     setCollectionMode('discovery');
     setType('All flies');

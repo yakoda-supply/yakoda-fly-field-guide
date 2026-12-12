@@ -12,6 +12,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "sync:content": "node scripts/sync-content.mjs",
     "test": "node --test scripts/tests/*.test.mjs",
+    "test:pwa": "node scripts/qa/pwa-check.cjs",
     "test:browser": "node scripts/qa/browser-check.cjs"
   },
   "dependencies": {

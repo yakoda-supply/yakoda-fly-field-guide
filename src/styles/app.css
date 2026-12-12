@@ -591,3 +591,9 @@ h1:focus { outline: none; }
 @media (hover: hover) {
   .field-guide .guide-controls button:hover { color: var(--color-navigation-active); }
 }
+
+.offline-control { position: absolute; left: clamp(1.25rem, 3vw, 3rem); bottom: .5rem; z-index: 2; }
+.offline-status { border: 0; padding: .5rem 0; font: 11px var(--font-mono); color: var(--color-muted); }
+.offline-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.offline-actions button { font: 12px var(--font-mono); border-radius: 8px; }
+.offline-dialog { text-align: left; }
