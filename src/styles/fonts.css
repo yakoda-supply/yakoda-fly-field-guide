@@ -94,3 +94,11 @@
   font-display: swap;
   src: url('../../public/media/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2');
 }
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url('../../public/media/fonts/ibm-plex-mono-latin-200-normal.woff2') format('woff2');
+}

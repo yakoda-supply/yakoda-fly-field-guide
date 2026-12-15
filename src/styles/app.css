@@ -568,7 +568,8 @@ h1:focus { outline: none; }
   color: var(--color-text);
   border-color: var(--pill-selected-border);
   background: color-mix(in srgb, var(--color-text) 8%, transparent);
-  box-shadow: inset 0 0 0 1px var(--pill-selected-border);
+  border-width: 1px;
+  box-shadow: none;
 }
 
 /* Field-guide tabs establish the shared text-navigation treatment. */
@@ -880,10 +881,12 @@ h1:focus { outline: none; }
   }
 }
 
-/* Matching glass surfaces for the stacked sticky phone detail controls. */
+/* Shared glass surfaces for stacked sticky phone controls. */
 @media (max-width: 600px) {
-  .fly-overlay-panel { --detail-glass: rgba(0, 0, 0, .78); }
-  [data-theme="light"] .fly-overlay-panel { --detail-glass: rgba(249, 248, 244, .78); }
+  .collection-view { --detail-glass: rgba(0, 0, 0, .78); }
+  [data-theme="light"] .collection-view { --detail-glass: rgba(249, 248, 244, .78); }
+  .collection-view > .masthead,
+  .collection-view .collection-tools,
   .fly-overlay-panel .masthead,
   .fly-overlay-panel .detail-navigation,
   [data-theme="light"] .fly-overlay-panel .masthead,
@@ -894,6 +897,8 @@ h1:focus { outline: none; }
     box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-text) 5%, transparent);
   }
   @media (prefers-reduced-transparency: reduce) {
+    .collection-view > .masthead,
+    .collection-view .collection-tools,
     .fly-overlay-panel .masthead,
     .fly-overlay-panel .detail-navigation,
     [data-theme="light"] .fly-overlay-panel .masthead,
@@ -933,13 +938,16 @@ h1:focus { outline: none; }
 .field-guide > .detail-add {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: .625rem 1rem; border-radius: 8px;
-  background: var(--color-text); color: var(--color-background);
+  background: transparent; color: var(--color-text);
   font: 12px/1.4 var(--font-mono); font-weight: 500; text-transform: uppercase;
   border: 1px solid var(--color-text); margin-bottom: 1.5rem;
 }
 .field-guide > .detail-add[data-saved="true"] { background: transparent; color: var(--color-text); }
 @media (max-width: 600px) {
-  .fly-overlay-panel .field-guide > .detail-add { margin-bottom: .75rem; }
+  .fly-overlay-panel .field-guide > .detail-add {
+    min-height: 44px; padding: .375rem .75rem; border-radius: 6px;
+    font-size: 10px; margin-bottom: .75rem;
+  }
 }
 
 .collection-view .collection-tools {
@@ -956,3 +964,122 @@ h1:focus { outline: none; }
 .list-dialog > .list-share .list-qr { grid-column: 2; grid-row: 1 / 4; width: 112px; height: 112px; margin: 0; }
 .list-dialog > .list-share .list-handoff-links { grid-column: 1; }
 .list-dialog > .list-share .filter-clear { font-size: 10px; }
+
+@media (max-width: 600px) {
+  .collection-view > .masthead { border-bottom: 0; }
+  .collection-view .collection-tools {
+    top: calc(var(--collection-header-height, 74px) - 1px);
+    background: var(--detail-glass);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .collection-view .collection-tools { background: var(--color-background); }
+  }
+}
+
+/* Anchor grid actions to the image edge, using the same inset as its caption. */
+.collection-item { container-type: inline-size; }
+.collection .tile-add,
+[data-theme="light"] .collection .tile-add {
+  top: calc(75cqw - 1rem); right: auto; left: 1rem;
+  transform: translateY(-100%); min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .375rem .75rem; border: 1px solid currentColor; border-radius: 8px;
+  background: transparent; color: var(--color-off-white);
+  max-width: calc(100% - 2rem); box-sizing: border-box;
+}
+@media (max-width: 600px) {
+  .collection .tile-add,
+  [data-theme="light"] .collection .tile-add {
+    top: calc(100cqw - .625rem); left: .625rem;
+    padding: .375rem .5rem; border-radius: 6px;
+    max-width: calc(100% - 1.25rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .fly-overlay-panel .variant-stage { position: relative; }
+  .fly-overlay-panel .detail-image-add {
+    position: absolute; left: 1.25rem; bottom: .75rem; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 32px; padding: .25rem .625rem;
+    border: 1px solid currentColor; border-radius: 6px;
+    background: transparent; color: var(--color-off-white);
+    font: 10px/1.4 var(--font-mono); font-weight: 500; text-transform: uppercase;
+  }
+  .collection .tile-add,
+  [data-theme="light"] .collection .tile-add {
+    min-height: 32px; padding-block: .25rem;
+  }
+}
+
+/* Keep every saved-list action at the same light type weight. */
+
+@media (max-width: 600px) {
+  .fly-overlay-panel .detail-image-add { bottom: 1.25rem; }
+}
+
+
+
+/* One treatment for every save action; placement stays with each component. */
+.collection-view button.save-fly-button[data-list-action="save"] {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .625rem 1rem;
+  border: 1px solid currentColor; border-radius: 8px;
+  background: transparent; color: var(--color-text);
+  font: 400 12px/1.4 var(--font-mono); text-transform: uppercase;
+  box-sizing: border-box; text-align: center;
+}
+.collection-view button.save-fly-button:is(.tile-add, .discovery-add, .detail-image-add) {
+  color: var(--color-off-white);
+}
+@media (max-width: 600px) {
+  .collection-view button.save-fly-button[data-list-action="save"] {
+    min-height: 32px; padding: .25rem .625rem;
+    border-radius: 6px; font-size: 10px;
+  }
+}
+
+/* Compact card actions share a balanced top-right inset. */
+.collection-view button.save-fly-button[data-list-action="save"]:is(.tile-add, .discovery-add) {
+  top: .75rem; right: .75rem; bottom: auto; left: auto; transform: none;
+  min-height: 33.6px; padding: .4375rem .7rem;
+  font-size: 8.4px; border-radius: 5.6px;
+}
+@media (max-width: 600px) {
+  .collection-view button.save-fly-button[data-list-action="save"]:is(.tile-add, .discovery-add) {
+    top: .625rem; right: .625rem;
+    min-height: 22.4px; padding: .175rem .4375rem;
+    font-size: 7px; border-radius: 4.2px;
+  }
+}
+
+/* Card actions stay quiet; detail image actions retain their outline. */
+.collection-view button.save-fly-button[data-list-action="save"]:is(.tile-add, .discovery-add) {
+  border: 0; font-size: 10px; border-radius: 7px;
+}
+@media (max-width: 600px) {
+  .collection-view button.save-fly-button[data-list-action="save"].detail-image-add {
+    padding-top: 10px; padding-bottom: 10px;
+  }
+}
+
+/* Small grid-card action with equal, tighter corner insets at every size. */
+.collection-view button.save-fly-button[data-list-action="save"]:is(.tile-add, .pairing-add) {
+  border: 0;
+  top: calc(.375rem + 4px); right: calc(.375rem + 4px); font-size: 8px;
+  min-height: 24px; padding: .25rem .375rem;
+}
+
+@media (max-width: 600px) {
+  .fly-overlay-panel .field-guide > h1 { padding-bottom: 8px; }
+}
+
+.collection-view button.save-fly-button[data-list-action="save"].pairing-add {
+  font-size: 10px;
+}
+
+@media (min-width: 1000px) {
+  .collection-view button.save-fly-button[data-list-action="save"]:is(.tile-add, .discovery-add) {
+    font-size: 12px;
+  }
+}

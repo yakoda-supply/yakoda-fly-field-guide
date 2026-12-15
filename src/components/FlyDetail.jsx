@@ -1,3 +1,4 @@
+import { usePhoneView } from '../lib/use-phone-view.js';
 import { variantOptions } from '../lib/fly-list.js';
 import SavedFlyButton from './SavedFlyButton.jsx';
 import { colorSwipeStep, createColorWheelGesture } from '../lib/color-swipe.js';
@@ -9,6 +10,7 @@ const asset = path => `${import.meta.env.BASE_URL}${path}`;
 const sections = ['The pattern', 'How we fish it', 'Field notes', 'Pair it with'];
 
 export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag, isSaved, initialSection = 'The pattern', snapshot, backShortLabel = 'All flies', backLabel = 'Back to collection' }) {
+  const phone = usePhoneView();
   const availableSections = sections.filter(label => (
     label === 'The pattern' ? fly.description.length > 0 :
     label === 'How we fish it' ? fly.fishingTips.length > 0 :
@@ -150,6 +152,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
             onPointerCancel={() => { colorGesture.current = null; }}
             onLostPointerCapture={() => { colorGesture.current = null; }}>
             <img draggable={false} className="variant-photo" src={asset(photo.path)} alt={`${fly.name}${activeColor ? ` — ${activeColor.name}` : ' — product photograph'}`} width={photo.width} height={photo.height} />
+            {phone && <SavedFlyButton className="detail-image-add" fly={fly} saved={isSaved(fly.productId, selectedVariant)} onAdd={onAdd} options={selectedVariant} />}
           </div>
             {colors.length > 0 && <div className="color-overlay">
               <p className="color-label" aria-live="polite">Color <span className="sr-only">{activeColor?.name}</span></p>
@@ -172,7 +175,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
         <article className="field-guide">
 
           <h1 ref={heading} tabIndex={-1}>{fly.name}</h1>
-          <SavedFlyButton className="detail-add" fly={fly} saved={isSaved(fly.productId, selectedVariant)} onAdd={onAdd} options={selectedVariant} />
+          {!phone && <SavedFlyButton className="detail-add" fly={fly} saved={isSaved(fly.productId, selectedVariant)} onAdd={onAdd} options={selectedVariant} />}
           {availableSections.length > 0 && <div className="guide-controls" role="group" aria-label="Browse the Field Guide">
             {availableSections.map(label => (
               <button key={label} aria-pressed={section === label} aria-controls="guide-content" onClick={() => browse(label)}>{label}</button>
