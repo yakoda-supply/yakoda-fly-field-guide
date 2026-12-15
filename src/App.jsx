@@ -8,7 +8,7 @@ import FlyCarousel from './components/FlyCarousel.jsx';
 import FlyCardCopy from './components/FlyCardCopy.jsx';
 import { productName } from './lib/product-name.js';
 import { applicableFilter, matchesFilters, sameFilter, toggleFilter } from './lib/collection-filters.js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ExploreBy from './components/ExploreBy.jsx';
 import FilterPanel from './components/FilterPanel.jsx';
 import FlyDetail from './components/FlyDetail.jsx';
@@ -22,6 +22,7 @@ const asset = path => `${import.meta.env.BASE_URL}${path}`;
 
 export default function App() {
   const phoneView = usePhoneView();
+  const collectionRoot = useRef(null);
   const [catalog, setCatalog] = useState(null);
   const [theme, setTheme] = useState('light');
   useEffect(() => {
@@ -42,6 +43,7 @@ export default function App() {
   const [cardOrigin, setCardOrigin] = useState(null);
   const [detailSection, setDetailSection] = useState('The pattern');
   const [detailSnapshot, setDetailSnapshot] = useState(null);
+  const [detailHistory, setDetailHistory] = useState([]);
   const lastCard = useRef(null);
   const [entries, setEntries] = useState([]);
   const [adding, setAdding] = useState(null);
@@ -83,6 +85,7 @@ export default function App() {
     setFocusedFly(null);
     setTags([]);
     setDetailSnapshot(null);
+    setDetailHistory([]);
     setEntries([]);
     setAdding(null);
     setListOpen(false);
@@ -119,11 +122,14 @@ export default function App() {
     ? `${tags.filter(item => item.sourceTag).map(item => item.value).join(' + ')}: ${{ 'All flies': 'All Flies', 'Dry flies': 'Dry Flies' }[type] ?? type}`
     : null;
   const visible = flies.filter(fly => matchesFilters(fly, type, tags));
+  const originIndex = visible.findIndex(fly => fly.id === returnTag?.origin?.id);
+  if (originIndex > 0) visible.unshift(...visible.splice(originIndex, 1));
   function chooseType(value) {
     setType(value);
     setTags(current => current.filter(filter => applicableFilter(value, filter)));
   }
   function browseTag(label, value, snapshot, sourceTag) {
+    setDetailHistory([]);
     if (label === 'Fly type') {
       chooseType(value);
     } else {
@@ -145,7 +151,23 @@ export default function App() {
     setNotice(`${fly.name} is in your list.`);
     setAdding(null);
   }
-  function open(fly) { setFocusedFly(fly.id); setCardOrigin(selected ? null : document.getElementById(fly.id)?.getBoundingClientRect()); lastCard.current = fly.id; setDetailSection('The pattern'); setDetailSnapshot(null); setSelected(fly); }
+  function open(fly) { setDetailHistory([]); setFocusedFly(fly.id); setCardOrigin(selected ? null : document.getElementById(fly.id)?.getBoundingClientRect()); lastCard.current = fly.id; setDetailSection('The pattern'); setDetailSnapshot(null); setSelected(fly); }
+  function openRelated(fly, snapshot) {
+    setDetailHistory(current => [...current, { fly: selected, snapshot }]);
+    setCardOrigin(null);
+    setDetailSection('The pattern');
+    setDetailSnapshot(null);
+    setSelected(fly);
+  }
+  function backFromDetail() {
+    const previous = detailHistory.at(-1);
+    if (!previous) { setSelected(null); return; }
+    setDetailHistory(current => current.slice(0, -1));
+    setCardOrigin(null);
+    setDetailSection(previous.snapshot.section);
+    setDetailSnapshot(previous.snapshot);
+    setSelected(previous.fly);
+  }
   function clearTag() {
     const origin = returnTag?.origin;
     setTags([]);
@@ -171,6 +193,17 @@ export default function App() {
     lastCard.current = null;
   }
 
+  useLayoutEffect(() => {
+    const root = collectionRoot.current;
+    const masthead = root?.querySelector(':scope > .masthead');
+    if (!masthead) return;
+    const update = () => root.style.setProperty('--collection-header-height', `${masthead.offsetHeight}px`);
+    const observer = new ResizeObserver(update);
+    observer.observe(masthead);
+    update();
+    return () => observer.disconnect();
+  }, [attract, catalog]);
+
   const header = <Header theme={theme} onTheme={() => setTheme(current => current === 'light' ? 'dark' : 'light')} onHome={returnToAttract} count={entries.length} onList={() => { setAttract(false); setListOpen(true); }} />;
   if (attract && flies.length > 0) return <AttractMode offline={<OfflineStatus />} header={header} flies={flies} duration={display.slideDurationMs} onExplore={fly => {
     setFocusedFly(fly.id);
@@ -182,7 +215,7 @@ export default function App() {
   }} />;
 
   return (
-    <main className={`collection-view${collectionMode === 'discovery' ? ' focused-collection' : ''}`}>
+    <main ref={collectionRoot} className={`collection-view${collectionMode === 'discovery' ? ' focused-collection' : ''}`}>
       {header}
       <div inert={selected ? true : undefined} aria-hidden={selected ? true : undefined}>
           <div className="collection-intro">
@@ -246,8 +279,8 @@ export default function App() {
           </section>}
       </div>
       {filtersOpen && <FilterPanel flies={flies} type={type} tags={tags} count={visible.length} anchor={filterTrigger} onChoose={choosePanelTag} onClear={clearFilters} onClose={() => setFiltersOpen(false)} />}
-      {selected && <FlyOverlay key={selected.id} header={header} name={selected.name} origin={cardOrigin} onClose={() => setSelected(null)}>
-        {close => <FlyDetail isSaved={isSaved} fly={selected} flies={flies} backLabel={`Back to ${collectionTitle ?? ([tag?.value, type !== 'All flies' ? type : null].filter(Boolean).join(' / ') || 'All flies')} collection`} onBack={close} initialSection={detailSection} snapshot={detailSnapshot} onRelated={open} onAdd={requestAdd} onTag={browseTag} />}
+      {selected && <FlyOverlay key={selected.id} header={header} name={selected.name} origin={cardOrigin} onClose={backFromDetail}>
+        {close => <FlyDetail isSaved={isSaved} fly={selected} flies={flies} backShortLabel={detailHistory.length ? `Back to ${detailHistory.at(-1).fly.name}` : 'All flies'} backLabel={detailHistory.length ? `Back to ${detailHistory.at(-1).fly.name}` : `Back to ${collectionTitle ?? ([tag?.value, type !== 'All flies' ? type : null].filter(Boolean).join(' / ') || 'All flies')} collection`} onBack={close} initialSection={detailSection} snapshot={detailSnapshot} onRelated={openRelated} onAdd={requestAdd} onTag={browseTag} />}
       </FlyOverlay>}
       <p className="list-notice" role="status">{notice}</p>
       {adding && <AddFlyDialog entries={entries} fly={adding.fly} initialOptions={adding.options} onClose={() => setAdding(null)} onAdd={save} />}

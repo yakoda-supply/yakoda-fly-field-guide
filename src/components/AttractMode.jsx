@@ -1,10 +1,8 @@
 import ArrowUpRight from './ArrowUpRight.jsx';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function AttractMode({ flies, duration, onExplore, header, offline }) {
-  const [slide, setSlide] = useState(0);
-  const explore = useRef(null);
-  useEffect(() => { explore.current?.focus({ preventScroll: true }); }, []);
+  const [slide, setSlide] = useState(() => Math.floor(Math.random() * Math.max(1, flies.length)));
   useEffect(() => {
     if (flies.length < 2) return;
     const timer = setInterval(() => {
@@ -20,7 +18,7 @@ export default function AttractMode({ flies, duration, onExplore, header, offlin
       {flies.map((fly, index) => <img key={fly.id} className={index === slide ? 'is-current' : ''} src={`${import.meta.env.BASE_URL}${fly.image.path}`} alt="" />)}
       <span className="attract-product-name">{flies[slide]?.name}</span>
     </div>
-    <button ref={explore} className="attract-explore" onClick={() => onExplore(flies[slide])} aria-label="Explore the Fly Field Guide">
+    <button className="attract-explore" onClick={() => onExplore(flies[slide])} aria-label="Explore the Fly Field Guide">
       <span className="attract-title">Fly<br />Field Guide</span>
       <span className="attract-prompt">Tap to explore <ArrowUpRight /></span>
     </button>

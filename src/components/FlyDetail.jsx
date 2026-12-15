@@ -8,7 +8,7 @@ import { collectionLabels, flyTypeTag } from '../lib/catalog-tags.js';
 const asset = path => `${import.meta.env.BASE_URL}${path}`;
 const sections = ['The pattern', 'How we fish it', 'Field notes', 'Pair it with'];
 
-export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag, isSaved, initialSection = 'The pattern', snapshot, backLabel = 'Back to collection' }) {
+export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag, isSaved, initialSection = 'The pattern', snapshot, backShortLabel = 'All flies', backLabel = 'Back to collection' }) {
   const availableSections = sections.filter(label => (
     label === 'The pattern' ? fly.description.length > 0 :
     label === 'How we fish it' ? fly.fishingTips.length > 0 :
@@ -137,7 +137,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
   return (
     <>
       <nav className="detail-navigation" aria-label="Collection navigation">
-        <button onClick={onBack}><span className="detail-back-full">← {backLabel}</span><span className="detail-back-phone">← All flies</span></button>
+        <button onClick={onBack}><span className="detail-back-full">← {backLabel}</span><span className="detail-back-phone">← {backShortLabel}</span></button>
         <div className="detail-category-links">
           {collectionLabels(fly).map(tag => <button key={tag} className="eyebrow" onClick={() => browseSourceTag('Collection', tag === 'originals' ? 'Originals' : 'Essentials', tag)}>{tag}</button>)}
           {flyTypeTag(fly.type) ? <button className="eyebrow" onClick={() => browseSourceTag('Fly type', fly.type, flyTypeTag(fly.type))}>{fly.type}</button> : <span className="eyebrow">{fly.type}</span>}
@@ -184,7 +184,7 @@ export default function FlyDetail({ fly, flies, onBack, onRelated, onAdd, onTag,
             {section === 'Field notes' && <dl className="field-facts">{Object.entries({...fly.attributes, ...fly.options}).filter(([label]) => label.toLowerCase() !== 'color').map(([label, values]) => <div key={label}><dt>{label === 'Color' ? 'Colors' : label === 'Size' ? 'Sizes' : label}</dt><dd>{values.map(value => fly.options[label] ? <button className="option-choice" key={value} aria-pressed={preferences[label] === value} onClick={() => setPreferences(current => ({...current, [label]: current[label] === value ? '' : value}))}>{value.replace(/\s*\(3-pack\)/i, '')}</button> : <button className="field-tag" key={value} onClick={() => onTag(label, value, { preferences: { ...preferences }, colorName, scrollY: detailScrollY() })} aria-label={`Show flies with ${label}: ${value}`}>{value}</button>)}</dd></div>)}</dl>}
             {section === 'Pair it with' && <ul className="pairing-list">{fly.pairings.map(pair => {
               const related = flies.find(item => item.productId === pair.productId);
-              return <li key={pair.productId}>{related ? <button className="pairing-card" onClick={() => onRelated(related)}><img src={asset(related.image.path)} alt="" width={related.image.width} height={related.image.height} /><span className="pairing-title">{related.name}</span><ArrowUpRight /></button> : <div className="pairing-unavailable"><span className="pairing-title">{pair.name}</span><small>Recommended pairing</small></div>}<SavedFlyButton className="pairing-add" fly={related ?? {productId: pair.productId, name: pair.name, options: {}}} saved={isSaved(pair.productId)} onAdd={onAdd} /></li>;
+              return <li key={pair.productId}>{related ? <button className="pairing-card" onClick={() => onRelated(related, { preferences: { ...preferences }, colorName, section, scrollY: detailScrollY() })}><img src={asset(related.image.path)} alt="" width={related.image.width} height={related.image.height} /><span className="pairing-title">{related.name}</span><ArrowUpRight /></button> : <div className="pairing-unavailable"><span className="pairing-title">{pair.name}</span><small>Recommended pairing</small></div>}<SavedFlyButton className="pairing-add" fly={related ?? {productId: pair.productId, name: pair.name, options: {}}} saved={isSaved(pair.productId)} onAdd={onAdd} /></li>;
             })}</ul>}
           </section>}
         </article>

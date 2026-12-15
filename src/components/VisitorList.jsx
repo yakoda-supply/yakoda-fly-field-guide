@@ -1,8 +1,8 @@
+import ListQr from './ListQr.jsx';
 import { productLink, listLink } from '../lib/list-link.js';
 import { usePhoneView } from '../lib/use-phone-view.js';
 import display from '../config/display.json';
 import { listKey, variantOptions } from '../lib/fly-list.js';
-import ListQr from './ListQr.jsx';
 import { useEffect, useRef, useState } from 'react';
 
 function Modal({ title, count, onClose, children }) {
@@ -41,7 +41,6 @@ export function AddFlyDialog({ fly, initialOptions, onClose, onAdd, entries = []
 
 export function MyListDialog({ entries, onRemove, onClose, idleSeconds, flies = [], onAdd }) {
   const phone = usePhoneView();
-  const [sharing, setSharing] = useState(false);
   const [shareNotice, setShareNotice] = useState('');
   async function shareList() {
     const url = listLink(entries, display.shareBaseUrl);
@@ -51,9 +50,7 @@ export function MyListDialog({ entries, onRemove, onClose, idleSeconds, flies = 
     } catch (error) { if (error.name !== 'AbortError') setShareNotice('Sharing unavailable. Please try again.'); }
   }
   return <Modal title="Your List" count={entries.length} onClose={onClose}>
-    {phone && entries.length > 0 && <div className="phone-list-actions"><a className="phone-open-list" href={listLink(entries, display.shareBaseUrl)} target="_blank" rel="noopener noreferrer">Open list ↗</a><button className="phone-share-list" onClick={shareList}>Share list</button>{shareNotice && <p role="status">{shareNotice}</p>}</div>}
-    {!phone && entries.length > 0 && <button className="list-share-toggle" aria-expanded={sharing} onClick={() => setSharing(!sharing)}>{sharing ? 'Hide QR code' : 'Take my list · QR code'}</button>}
-    {sharing && entries.length > 0 && <ListQr entries={entries} />}
+    {entries.length > 0 && (phone ? <div className="phone-list-actions"><button className="phone-share-list" onClick={shareList}>Share list</button>{shareNotice && <p role="status">{shareNotice}</p>}</div> : <ListQr entries={entries} />)}
     {entries.length === 0 ? <p className="list-empty-message">You haven't saved any flies to your list yet. Use '+ Add to my list' while browsing to build your list.</p> : <ul className="saved-flies">{entries.map(entry => <li key={entry.key}>
       {entry.image && <img src={`${import.meta.env.BASE_URL}${entry.image.path}`} alt="" />}
       <div><h3>{entry.name}</h3><p>{Object.entries(entry.options).map(([label,value]) => `${label}: ${value.replace(/\s*\(3-pack\)/i, '')}`).join(' · ') || 'Fly only · no variant preference'}</p>

@@ -39,15 +39,16 @@ export default function FilterPanel({ flies, type, tags, count, anchor, onChoose
     } }}>
     <header className="filter-panel-header"><h2 id="filter-panel-title">Filters</h2><button onClick={onClose} aria-label="Close filters">✕</button></header>
     <div className="filter-panel-body">
-      <details className="filter-section" open={!phone}><summary>Collection</summary><fieldset><legend className="sr-only">Collection</legend><div className="filter-panel-options">
-        {['Originals', 'Essentials'].map(label => <button key={label} className="explore-option" aria-pressed={tags.some(tag => tag.sourceTag === label.toLowerCase())}
-          onClick={() => onChoose({ label: 'Collection', value: label, sourceTag: label.toLowerCase() })}><span>{label}</span></button>)}
-      </div></fieldset></details>
+
       {availableGroups.map(([title, label]) => <details className="filter-section" key={label} open={!phone}><summary>{title}</summary><fieldset><legend className="sr-only">{title}</legend><div className="filter-panel-options">
         {[...new Set(flies.flatMap(fly => fly.attributes[label] ?? []))].filter(value => applicableFilter(type, { label, value })).sort((a, b) => a.localeCompare(b)).map(value => <button key={value} className="explore-option"
           aria-pressed={tags.some(tag => tag.label === label && tag.value === value)}
           onClick={() => onChoose({ label, value })}><span>{value}</span></button>)}
       </div></fieldset></details>)}
+      <details className="filter-section" open={!phone}><summary>Collection</summary><fieldset><legend className="sr-only">Collection</legend><div className="filter-panel-options">
+        {['Originals', 'Essentials'].map(label => <button key={label} className="explore-option" aria-pressed={tags.some(tag => tag.sourceTag === label.toLowerCase())}
+          onClick={() => onChoose({ label: 'Collection', value: label, sourceTag: label.toLowerCase() })}><span>{label}</span></button>)}
+      </div></fieldset></details>
     </div>
     <footer className="filter-panel-footer"><button className="filter-clear" onClick={onClear}>Clear all</button><button className="filter-results" onClick={onClose}>Show {count} {count === 1 ? 'pattern' : 'patterns'} <span aria-hidden="true">→</span></button></footer>
   </dialog>;

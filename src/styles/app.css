@@ -928,3 +928,31 @@ h1:focus { outline: none; }
   font: 11px/1.4 var(--font-mono); text-transform: none;
   color: var(--color-off-white); opacity: .8; pointer-events: none;
 }
+
+/* The detail screen's primary action uses the established solid action treatment. */
+.field-guide > .detail-add {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .625rem 1rem; border-radius: 8px;
+  background: var(--color-text); color: var(--color-background);
+  font: 12px/1.4 var(--font-mono); font-weight: 500; text-transform: uppercase;
+  border: 1px solid var(--color-text); margin-bottom: 1.5rem;
+}
+.field-guide > .detail-add[data-saved="true"] { background: transparent; color: var(--color-text); }
+@media (max-width: 600px) {
+  .fly-overlay-panel .field-guide > .detail-add { margin-bottom: .75rem; }
+}
+
+.collection-view .collection-tools {
+  position: sticky; top: var(--collection-header-height, 88px); z-index: 4;
+  background: var(--color-background);
+}
+
+/* Collection families remain available in Filters, but are hidden in the toolbar. */
+.collection-browse-tools .collection-families { display: none; }
+
+.list-dialog > .list-share { display: grid; grid-template-columns: minmax(0, 1fr) 112px; column-gap: 1rem; align-items: center; margin-block: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-divider); }
+.list-dialog > .list-share h3 { grid-column: 1; font-size: 1rem; margin: 0; }
+.list-dialog > .list-share > p { grid-column: 1; margin: .25rem 0; font-size: 12px; }
+.list-dialog > .list-share .list-qr { grid-column: 2; grid-row: 1 / 4; width: 112px; height: 112px; margin: 0; }
+.list-dialog > .list-share .list-handoff-links { grid-column: 1; }
+.list-dialog > .list-share .filter-clear { font-size: 10px; }
